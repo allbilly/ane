@@ -1,0 +1,204 @@
+{
+  "status": "PASS_READBACK_REGRESSION",
+  "utc": "2026-10-07T05:01:18.074453+00:00",
+  "kernel": "7.1.13+",
+  "timings_accepted": false,
+  "scope": "Host readback optimization preserves original numerically rejected complete encoder. This does not pass HF accuracy or establish macOS speed parity.",
+  "warmups_per_context": 2,
+  "runs_per_context": 5,
+  "workers": 4,
+  "cpu_affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "limitations": "Sequential profiled contexts on an active desktop; clocks and background activity not controlled. No claim of whole-transcription speedup.",
+  "baseline_commit": "1948930",
+  "before": {
+    "runs": [
+      {
+        "index": 1,
+        "full_input_ms": 0.588,
+        "full_clear_ms": 0.214,
+        "full_dispatch_ms": 16.173,
+        "full_read_ms": 5.116,
+        "full_output_ms": 0.792,
+        "cross_kv_ms": 27.992
+      },
+      {
+        "index": 2,
+        "full_input_ms": 0.591,
+        "full_clear_ms": 0.218,
+        "full_dispatch_ms": 16.213,
+        "full_read_ms": 5.456,
+        "full_output_ms": 0.785,
+        "cross_kv_ms": 27.999
+      },
+      {
+        "index": 3,
+        "full_input_ms": 0.588,
+        "full_clear_ms": 0.219,
+        "full_dispatch_ms": 16.119,
+        "full_read_ms": 5.221,
+        "full_output_ms": 0.731,
+        "cross_kv_ms": 27.929
+      },
+      {
+        "index": 4,
+        "full_input_ms": 0.588,
+        "full_clear_ms": 0.218,
+        "full_dispatch_ms": 16.268,
+        "full_read_ms": 5.558,
+        "full_output_ms": 0.789,
+        "cross_kv_ms": 37.874
+      },
+      {
+        "index": 5,
+        "full_input_ms": 0.587,
+        "full_clear_ms": 0.231,
+        "full_dispatch_ms": 16.298,
+        "full_read_ms": 5.313,
+        "full_output_ms": 0.789,
+        "cross_kv_ms": 29.929
+      }
+    ],
+    "median_ms": {
+      "full_input_ms": 0.588,
+      "full_clear_ms": 0.218,
+      "full_dispatch_ms": 16.213,
+      "full_read_ms": 5.313,
+      "full_output_ms": 0.789,
+      "cross_kv_ms": 27.999
+    },
+    "log_sha256": "1cdf64c7221dc6962fa34480be3b031e615b460307e421d19dc22fe57126532e"
+  },
+  "after": {
+    "runs": [
+      {
+        "index": 1,
+        "full_input_ms": 0.588,
+        "full_clear_ms": 0.21,
+        "full_dispatch_ms": 16.119,
+        "full_read_ms": 1.311,
+        "full_output_ms": 0.789,
+        "cross_kv_ms": 27.722
+      },
+      {
+        "index": 2,
+        "full_input_ms": 0.588,
+        "full_clear_ms": 0.215,
+        "full_dispatch_ms": 16.063,
+        "full_read_ms": 1.348,
+        "full_output_ms": 0.782,
+        "cross_kv_ms": 27.857
+      },
+      {
+        "index": 3,
+        "full_input_ms": 0.584,
+        "full_clear_ms": 0.216,
+        "full_dispatch_ms": 16.195,
+        "full_read_ms": 1.304,
+        "full_output_ms": 0.783,
+        "cross_kv_ms": 27.784
+      },
+      {
+        "index": 4,
+        "full_input_ms": 0.586,
+        "full_clear_ms": 0.218,
+        "full_dispatch_ms": 16.2,
+        "full_read_ms": 1.34,
+        "full_output_ms": 0.787,
+        "cross_kv_ms": 27.727
+      },
+      {
+        "index": 5,
+        "full_input_ms": 0.59,
+        "full_clear_ms": 0.215,
+        "full_dispatch_ms": 15.977,
+        "full_read_ms": 1.35,
+        "full_output_ms": 0.78,
+        "cross_kv_ms": 27.717
+      }
+    ],
+    "median_ms": {
+      "full_input_ms": 0.588,
+      "full_clear_ms": 0.215,
+      "full_dispatch_ms": 16.119,
+      "full_read_ms": 1.34,
+      "full_output_ms": 0.783,
+      "cross_kv_ms": 27.727
+    },
+    "log_sha256": "821b70283853bf492cda6262f1ec143c110f8b920427fac838c70419b0dc76a7"
+  },
+  "correctness": [
+    {
+      "clip": "jfk",
+      "read_workers": 1,
+      "original_bitwise_equal": {
+        "mel.f32": true,
+        "encoder.f32": true,
+        "logits.bin": true
+      },
+      "max_logit_nrmse_vs_original": 0.0,
+      "encoder_sha256": "f42d97a1908c16c2d8ffbec9ef1c306514f6104c668459884a1537609f222770"
+    },
+    {
+      "clip": "jfk-first-5s",
+      "read_workers": 1,
+      "original_bitwise_equal": {
+        "mel.f32": true,
+        "encoder.f32": true,
+        "logits.bin": true
+      },
+      "max_logit_nrmse_vs_original": 0.0,
+      "encoder_sha256": "f493cffe9bc7ea84fab4acd4af41e1bca0538464ceb197d88b02226d90c1c652"
+    },
+    {
+      "clip": "jfk-repeat",
+      "read_workers": 1,
+      "original_bitwise_equal": {
+        "mel.f32": true,
+        "encoder.f32": true,
+        "logits.bin": true
+      },
+      "max_logit_nrmse_vs_original": 0.0,
+      "encoder_sha256": "8cb358af1d5793aecf38941137f450ccc6a19be932b74323cd97ba74dd158b07"
+    },
+    {
+      "clip": "jfk",
+      "read_workers": 4,
+      "original_bitwise_equal": {
+        "mel.f32": true,
+        "encoder.f32": true,
+        "logits.bin": true
+      },
+      "max_logit_nrmse_vs_original": 0.0,
+      "encoder_sha256": "f42d97a1908c16c2d8ffbec9ef1c306514f6104c668459884a1537609f222770"
+    },
+    {
+      "clip": "jfk-first-5s",
+      "read_workers": 4,
+      "original_bitwise_equal": {
+        "mel.f32": true,
+        "encoder.f32": true,
+        "logits.bin": true
+      },
+      "max_logit_nrmse_vs_original": 0.0,
+      "encoder_sha256": "f493cffe9bc7ea84fab4acd4af41e1bca0538464ceb197d88b02226d90c1c652"
+    },
+    {
+      "clip": "jfk-repeat",
+      "read_workers": 4,
+      "original_bitwise_equal": {
+        "mel.f32": true,
+        "encoder.f32": true,
+        "logits.bin": true
+      },
+      "max_logit_nrmse_vs_original": 0.0,
+      "encoder_sha256": "8cb358af1d5793aecf38941137f450ccc6a19be932b74323cd97ba74dd158b07"
+    }
+  ],
+  "source_sha256": "fa56a98632890e91283a9f2150b61687525419a47822676a4946883c55642614",
+  "library_sha256": "8c77f7697546d28a9e77b993cd979efd1b570fe3404de153c3545e9db951fc0e"
+}

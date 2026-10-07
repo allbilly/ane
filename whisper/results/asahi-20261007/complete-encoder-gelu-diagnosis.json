@@ -1,0 +1,79 @@
+{
+  "status": "DIAGNOSED",
+  "utc": "2026-10-07T04:39:07.990221+00:00",
+  "scope": "Seven-task first-convolution probe; no decoder or model acceptance claim",
+  "checkpoint_sha256": "db59695928ded6043adaef491a53ef4e12da9611184d77c53baa691a60b958ad",
+  "linear_relative_l2_gate": 0.005,
+  "payload_sha256": {
+    "commands": "4d617ef0a7e9013c3a66a25e77403ba08fbac3453c7d14266ab415fcadd92734",
+    "constants": "70d12f5f1d79ccf50e4c73d3ed1ecd0df36ed0241223026622e5d26f66094ed1",
+    "coefficients": "9c7c3a210bb565db38be08c463be16e3ab22a11fe5e0d933e9666f1d2c351bfb",
+    "source-weights": "a0962b2d434a6e45e369d79ed1021326a5c22a7dc6866f541c9dee976ef9ff45",
+    "positions": "37c1c23c805ce506ccd01bb1e1187b275ac2ab1b08304d4fa77a850e1efcd238",
+    "source-mil": "1aa1835e8f4d004e30709e04cc37e7de0c195a6c2f959a23bc4cd496778437b4"
+  },
+  "program_sha256": {
+    "fused": "bdf7a1294b2c221197429b6c4f0d32fdc1c97160439eb9a5158e71717797e902",
+    "linear": "1e12924c1feaa308dcc5f2b0b1e351075f7077cf5fa1961bcb3a9e9b4be16f85"
+  },
+  "records": [
+    {
+      "audio": "jfk",
+      "mel_file_sha256": "d47c186a97c9569f3532619d350b826b6580daa4287c02deec449158e7dd0294",
+      "linear_vs_fp32": {
+        "nrmse": 0.00022384861192184372,
+        "cosine": 0.999999974945843,
+        "max_abs": 0.0024394989013671875
+      },
+      "fused_gelu_vs_fp32": {
+        "nrmse": 0.010868527818102531,
+        "cosine": 0.9999410834825369,
+        "max_abs": 0.006281003355979919
+      },
+      "lut_vs_exact_same_input": {
+        "nrmse": 0.01086545920342237,
+        "cosine": 0.9999411412628512,
+        "max_abs": 0.006159082055091858
+      }
+    },
+    {
+      "audio": "jfk-first-5s",
+      "mel_file_sha256": "0e303a344d9b83043c05be683247cf48a60b35d8b05b2d2eeb713192228270e0",
+      "linear_vs_fp32": {
+        "nrmse": 0.00022549191216936698,
+        "cosine": 0.9999999745767012,
+        "max_abs": 0.0029010772705078125
+      },
+      "fused_gelu_vs_fp32": {
+        "nrmse": 0.011087365169143985,
+        "cosine": 0.9999388768660973,
+        "max_abs": 0.006281003355979919
+      },
+      "lut_vs_exact_same_input": {
+        "nrmse": 0.011084223871567449,
+        "cosine": 0.9999389667172913,
+        "max_abs": 0.006159082055091858
+      }
+    },
+    {
+      "audio": "jfk-repeat",
+      "mel_file_sha256": "d5deebe35bd0fdc1028dded24d75a9990b56d9a30c9c4bd650914471c9291e94",
+      "linear_vs_fp32": {
+        "nrmse": 0.00022007898725291835,
+        "cosine": 0.9999999757843147,
+        "max_abs": 0.0024394989013671875
+      },
+      "fused_gelu_vs_fp32": {
+        "nrmse": 0.010478521923658342,
+        "cosine": 0.9999451003420029,
+        "max_abs": 0.006281003355979919
+      },
+      "lut_vs_exact_same_input": {
+        "nrmse": 0.010475694899726207,
+        "cosine": 0.999945130447669,
+        "max_abs": 0.006159082055091858
+      }
+    }
+  ],
+  "source_sha256": "d2d653a4d9a352d4f1fe6d21ae7644543bfc66627e64ac8e535607a088db7cbc"
+}

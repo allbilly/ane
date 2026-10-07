@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "utc": "2026-10-06T19:40:12.482790+00:00",
+  "kernel": "7.1.13+",
+  "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+  "arrays": {
+    "mel.f32": {
+      "byte_exact": true,
+      "sha256": "179e2757da689a12be496abdb62fe07f1d8455b0e60398905e18485d01d4593a"
+    },
+    "encoder.f32": {
+      "byte_exact": true,
+      "sha256": "c9c9eadc4cb481f6542b2b832e30737ee0f2fe39aa929a7a2d25b11fde37aaf4"
+    }
+  },
+  "raw_logit_vectors": 25,
+  "raw_logits_byte_exact": true,
+  "library_sha256": "22e5aa21670681168c76901de1a27f16eb0205ce42e52bebece9544cf8823d07",
+  "source_sha256": {
+    "whisper/asahi_full_encoder.cpp": "7bb6ad20fddf01984e9198817987294226c5c071bdc01486bfe52f2f8918c0fd",
+    "whisper/scripts/prepare_asahi.py": "d5f3156ae28f4e4d63d2d8d6be9e027d6645c40eb5b6898b32f94b420d409188"
+  }
+}

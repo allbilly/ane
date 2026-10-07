@@ -1,0 +1,176 @@
+whisper_init_from_file_with_params_no_state: loading model from 'whisper/models/ggml-tiny.en.bin'
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51864
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 384
+whisper_model_load: n_audio_head  = 6
+whisper_model_load: n_audio_layer = 4
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 384
+whisper_model_load: n_text_head   = 6
+whisper_model_load: n_text_layer  = 4
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 1 (tiny)
+whisper_model_load: adding 1607 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:          CPU total size =    77.11 MB
+whisper_model_load: model size    =   77.11 MB
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =    6.29 MB
+whisper_init_state: kv cross size =   18.87 MB
+whisper_init_state: kv pad  size  =    4.72 MB
+whisper_init_state: loading ANEForge encoder from '/home/asahi/ane/whisper/.cache/asahi-20261007/complete-encoder'
+whisper_init_state: loading external encoder payloads ...
+ASAHI_FULL_ANE ready: tasks=1783; CPU cross-K/V and decoder
+whisper_init_state: ANEForge encoder loaded
+whisper_init_state: compute buffer (conv)   =    4.85 MB
+whisper_init_state: compute buffer (cross)  =    3.89 MB
+whisper_init_state: compute buffer (decode) =   95.91 MB
+BENCH_BEGIN	warmup	1
+ASAHI_PROFILE full_input 0.585 ms
+ASAHI_PROFILE full_clear 0.283 ms
+ASAHI_PROFILE full_dispatch 16.257 ms
+ASAHI_PROFILE full_read 5.503 ms
+ASAHI_PROFILE full_output 0.897 ms
+ASAHI_FULL_ANE encoder: tasks=1783 submissions=1
+ASAHI_PROFILE stage: cross_kv=31.873 ms
+
+whisper_print_timings:     load time =    66.38 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =     9.08 ms
+whisper_print_timings:   sample time =    13.54 ms /     1 runs (    13.54 ms per run)
+whisper_print_timings:   encode time =    55.61 ms /     1 runs (    55.61 ms per run)
+whisper_print_timings:   decode time =    91.85 ms /    24 runs (     3.83 ms per run)
+whisper_print_timings:   batchd time =     4.85 ms /     2 runs (     2.42 ms per run)
+whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)
+whisper_print_timings:    total time =   175.61 ms
+BENCH_END	warmup	1
+BENCH_RESULT	warmup	1	175.611194	 And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.
+BENCH_BEGIN	warmup	2
+ASAHI_PROFILE full_input 0.584 ms
+ASAHI_PROFILE full_clear 0.216 ms
+ASAHI_PROFILE full_dispatch 16.111 ms
+ASAHI_PROFILE full_read 4.944 ms
+ASAHI_PROFILE full_output 0.673 ms
+ASAHI_FULL_ANE encoder: tasks=1783 submissions=1
+ASAHI_PROFILE stage: cross_kv=27.906 ms
+
+whisper_print_timings:     load time =    66.38 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =     5.63 ms
+whisper_print_timings:   sample time =    13.50 ms /     1 runs (    13.50 ms per run)
+whisper_print_timings:   encode time =    50.55 ms /     1 runs (    50.55 ms per run)
+whisper_print_timings:   decode time =    90.66 ms /    24 runs (     3.78 ms per run)
+whisper_print_timings:   batchd time =     4.89 ms /     2 runs (     2.45 ms per run)
+whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)
+whisper_print_timings:    total time =   165.92 ms
+BENCH_END	warmup	2
+BENCH_RESULT	warmup	2	165.918072	 And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.
+BENCH_BEGIN	measure	1
+ASAHI_PROFILE full_input 0.588 ms
+ASAHI_PROFILE full_clear 0.214 ms
+ASAHI_PROFILE full_dispatch 16.173 ms
+ASAHI_PROFILE full_read 5.116 ms
+ASAHI_PROFILE full_output 0.792 ms
+ASAHI_FULL_ANE encoder: tasks=1783 submissions=1
+ASAHI_PROFILE stage: cross_kv=27.992 ms
+
+whisper_print_timings:     load time =    66.38 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =     5.13 ms
+whisper_print_timings:   sample time =    13.50 ms /     1 runs (    13.50 ms per run)
+whisper_print_timings:   encode time =    51.00 ms /     1 runs (    51.00 ms per run)
+whisper_print_timings:   decode time =    92.12 ms /    24 runs (     3.84 ms per run)
+whisper_print_timings:   batchd time =     4.78 ms /     2 runs (     2.39 ms per run)
+whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)
+whisper_print_timings:    total time =   167.20 ms
+BENCH_END	measure	1
+BENCH_RESULT	measure	1	167.199513	 And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.
+BENCH_BEGIN	measure	2
+ASAHI_PROFILE full_input 0.591 ms
+ASAHI_PROFILE full_clear 0.218 ms
+ASAHI_PROFILE full_dispatch 16.213 ms
+ASAHI_PROFILE full_read 5.456 ms
+ASAHI_PROFILE full_output 0.785 ms
+ASAHI_FULL_ANE encoder: tasks=1783 submissions=1
+ASAHI_PROFILE stage: cross_kv=27.999 ms
+
+whisper_print_timings:     load time =    66.38 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =     5.14 ms
+whisper_print_timings:   sample time =    13.49 ms /     1 runs (    13.49 ms per run)
+whisper_print_timings:   encode time =    51.39 ms /     1 runs (    51.39 ms per run)
+whisper_print_timings:   decode time =    90.33 ms /    24 runs (     3.76 ms per run)
+whisper_print_timings:   batchd time =     4.71 ms /     2 runs (     2.35 ms per run)
+whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)
+whisper_print_timings:    total time =   165.72 ms
+BENCH_END	measure	2
+BENCH_RESULT	measure	2	165.716699	 And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.
+BENCH_BEGIN	measure	3
+ASAHI_PROFILE full_input 0.588 ms
+ASAHI_PROFILE full_clear 0.219 ms
+ASAHI_PROFILE full_dispatch 16.119 ms
+ASAHI_PROFILE full_read 5.221 ms
+ASAHI_PROFILE full_output 0.731 ms
+ASAHI_FULL_ANE encoder: tasks=1783 submissions=1
+ASAHI_PROFILE stage: cross_kv=27.929 ms
+
+whisper_print_timings:     load time =    66.38 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =     5.18 ms
+whisper_print_timings:   sample time =    13.55 ms /     1 runs (    13.55 ms per run)
+whisper_print_timings:   encode time =    50.93 ms /     1 runs (    50.93 ms per run)
+whisper_print_timings:   decode time =   104.50 ms /    24 runs (     4.35 ms per run)
+whisper_print_timings:   batchd time =     5.11 ms /     2 runs (     2.56 ms per run)
+whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)
+whisper_print_timings:    total time =   179.96 ms
+BENCH_END	measure	3
+BENCH_RESULT	measure	3	179.955803	 And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.
+BENCH_BEGIN	measure	4
+ASAHI_PROFILE full_input 0.588 ms
+ASAHI_PROFILE full_clear 0.218 ms
+ASAHI_PROFILE full_dispatch 16.268 ms
+ASAHI_PROFILE full_read 5.558 ms
+ASAHI_PROFILE full_output 0.789 ms
+ASAHI_FULL_ANE encoder: tasks=1783 submissions=1
+ASAHI_PROFILE stage: cross_kv=37.874 ms
+
+whisper_print_timings:     load time =    66.38 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =     5.16 ms
+whisper_print_timings:   sample time =    13.83 ms /     1 runs (    13.83 ms per run)
+whisper_print_timings:   encode time =    61.44 ms /     1 runs (    61.44 ms per run)
+whisper_print_timings:   decode time =   129.53 ms /    24 runs (     5.40 ms per run)
+whisper_print_timings:   batchd time =     6.20 ms /     2 runs (     3.10 ms per run)
+whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)
+whisper_print_timings:    total time =   216.89 ms
+BENCH_END	measure	4
+BENCH_RESULT	measure	4	216.886444	 And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.
+BENCH_BEGIN	measure	5
+ASAHI_PROFILE full_input 0.587 ms
+ASAHI_PROFILE full_clear 0.231 ms
+ASAHI_PROFILE full_dispatch 16.298 ms
+ASAHI_PROFILE full_read 5.313 ms
+ASAHI_PROFILE full_output 0.789 ms
+ASAHI_FULL_ANE encoder: tasks=1783 submissions=1
+ASAHI_PROFILE stage: cross_kv=29.929 ms
+
+whisper_print_timings:     load time =    66.38 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =     5.51 ms
+whisper_print_timings:   sample time =    13.56 ms /     1 runs (    13.56 ms per run)
+whisper_print_timings:   encode time =    53.28 ms /     1 runs (    53.28 ms per run)
+whisper_print_timings:   decode time =    96.49 ms /    24 runs (     4.02 ms per run)
+whisper_print_timings:   batchd time =     5.15 ms /     2 runs (     2.57 ms per run)
+whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)
+whisper_print_timings:    total time =   174.68 ms
+BENCH_END	measure	5
+BENCH_RESULT	measure	5	174.680123	 And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.

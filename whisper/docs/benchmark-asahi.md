@@ -11,6 +11,9 @@ route. **The measured ANE projection route is slower than its CPU reference.**
 Linux offloads the encoder's 24 dense projections and keeps
 convolutions, attention, normalizations, activations, cross-K/V preparation and
 the entire decoder on CPU. It does not replay the complete macOS encoder graph.
+The newly tested complete-encoder route is substantially faster, but fails the
+full-logit gate. Its separate [diagnostic table](#complete-encoder-diagnostic-timings)
+does not replace these validated projection measurements.
 
 ## Warm timings
 
@@ -181,3 +184,43 @@ The final report records model, checkpoint, source, binary and artifact SHA-256
 hashes. Large weights and numerical arrays stay in the ignored workspace under
 `whisper/models/` and `whisper/.cache/asahi-20261006/validated-cross-real-context/`.
 The pending full-graph macOS export recovery is tracked in the root `todo.md`.
+
+## Complete encoder diagnostic timings
+
+Measured on 2026-10-07 with the same pinned model, native decoder, four
+performance-core workers, full 30-second encoder context and 11-second JFK
+audio. Each Linux row has **10 measured warm transcriptions**, two warmups per
+context and reversed CPU/ANE order in round two. The complete route executes
+all 1,783 tasks in one submission. All measured transcripts match.
+
+| Route | Encode | Short prompt setup | Decode ms/token | Decoder total | Whole transcription |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Asahi CPU / CPU, current control | 275.52 | 4.36 | 3.51 | 88.48 | 380.00 |
+| Asahi complete ANE / CPU, **accuracy failed** | 49.97 | 4.50 | 3.49 | 88.18 | 157.47 |
+| macOS CPU / CPU, historical | 107.47 | 2.18 | 1.49 | 38.02 | 159.76 |
+| macOS full ANE / CPU, historical | 16.03 | 2.19 | 1.53 | 38.84 | 68.37 |
+
+Times are milliseconds. Short prompt setup is ggml's batched decoder setup
+counter; token decode is its separate per-token counter. Encode includes the
+full encoder, transfers and CPU cross-K/V preparation. The raw standalone
+driver calls average **15.72 ms** over three clips, with roughly **22.1 ms**
+Python replay wall time; those boundaries exclude cross-K/V and differ from
+the table's encode counter.
+
+The complete Linux route reduces measured encode latency by **5.51×** and
+whole latency by **2.41×** versus the simultaneous CPU control. It remains
+slower than the historical macOS application route. The desktop was active,
+clocks were not fixed, and macOS uses Accelerate and different validation
+checks; these rows do not isolate an operating-system effect.
+
+The [full report](../results/asahi-20261007/complete-encoder-diagnostic-benchmark.json)
+has **status FAIL** and **timings_accepted false**. All 80 raw token choices
+and histories match CPU/HF across three clips, but ANE/HF full-logit NRMSE
+reaches **5.493%**, above the unchanged **0.5%** limit. CPU/HF passes, with a
+maximum of **0.118%**. These ANE timings measure a numerically rejected path.
+The [GELU investigation](compact-encoder.md#native-hardware-results-2026-10-07)
+documents the first compiled-math discrepancy and Linux correction attempts.
+
+Reproduce diagnostic collection with `benchmark_asahi.py --encoder complete
+--payloads ... --diagnostic-timings --output ...`; failed numerical gates still
+return a nonzero exit. Omit `--diagnostic-timings` to stop at the first failure.

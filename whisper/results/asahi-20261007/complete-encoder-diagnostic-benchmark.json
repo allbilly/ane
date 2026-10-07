@@ -1,0 +1,2447 @@
+{
+  "status": "FAIL",
+  "utc": "2026-10-07T04:37:55.688452+00:00",
+  "kernel": "7.1.13+",
+  "model_sha256": "776f39cd70d01a7df3c6098f87f121b62d1fb634d1272b5f36bb6f369fc34372",
+  "hf_checkpoint_sha256": "db59695928ded6043adaef491a53ef4e12da9611184d77c53baa691a60b958ad",
+  "audio_sha256": "59dfb9a4acb36fe2a2affc14bacbee2920ff435cb13cc314a08c13f66ba7860e",
+  "whisper_cpp_revision": "60c0be6ac8fa71b1a2ae2dd938a31a34a508e774",
+  "cpu_affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "encoder_backend": "complete",
+  "scope": "Complete 1,783-task tiny.en encoder in one ANE submission; FP16 mel/encoder output, CPU cross-K/V and decoder with F16 weights and FP32 activations/KV. Captured macOS fixture arrays are separate validation data.",
+  "encoder_cpu_gate_nrmse": null,
+  "full_logit_gate_nrmse": 0.005,
+  "hf_encoder_gate_cosine": 0.999,
+  "warmups_per_context": 2,
+  "runs_per_context": 5,
+  "rounds": 2,
+  "method": "Persistent contexts, warmup excluded, reversed backend order in round two; four workers, greedy English, no timestamps/fallback, full 30-second encoder context. Decoder total includes prompt plus token evaluation; whole timer includes host work and sampling.",
+  "limitations": "Active desktop, clocks not fixed; native ggml CPU backend without BLAS. macOS uses different encoder implementation and Accelerate; this is not an isolated OS comparison.",
+  "correctness": [
+    {
+      "audio": "jfk",
+      "audio_seconds": 11.0,
+      "audio_sha256": "d7d4e74b8a333ed02186008bc109a1b1a19d16da668bd56e785d80d69a16a72f",
+      "cpu_transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+      "ane_transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+      "encoder_vs_cpu": {
+        "nrmse": 0.009358721017591554,
+        "cosine": 0.9999562065266563,
+        "max_abs": 0.32995402812957764
+      },
+      "encoder_vs_hf": {
+        "nrmse": 0.009334043927936967,
+        "cosine": 0.9999564370739429,
+        "max_abs": 0.3299309015274048
+      },
+      "cpu_encoder_vs_hf": {
+        "nrmse": 0.0002750074876913043,
+        "cosine": 0.9999999621946672,
+        "max_abs": 0.0048046112060546875
+      },
+      "decoder_calls": 25,
+      "all_histories_match": true,
+      "raw_argmax_matches": 25,
+      "maximum_logit_nrmse": 0.029717610851834594,
+      "logit_checks": [
+        {
+          "nrmse": 0.029717610851834594,
+          "cosine": 0.9999467106805081,
+          "max_abs": 0.21915769577026367,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0014918656683995664,
+          "cosine": 0.9999989192168462,
+          "max_abs": 0.05046844482421875,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.002131161918070333,
+          "cosine": 0.9999989912067497,
+          "max_abs": 0.05278301239013672,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.008631047071495385,
+          "cosine": 0.9999830513326585,
+          "max_abs": 0.10160255432128906,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0054901411447400295,
+          "cosine": 0.9999954881006942,
+          "max_abs": 0.06983757019042969,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.008305103983524386,
+          "cosine": 0.9999918754250784,
+          "max_abs": 0.07579898834228516,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.023172940589047238,
+          "cosine": 0.9999672059734668,
+          "max_abs": 0.19679641723632812,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0008841581222151419,
+          "cosine": 0.999999739155338,
+          "max_abs": 0.06988716125488281,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0024252677843558425,
+          "cosine": 0.9999996784690101,
+          "max_abs": 0.11622810363769531,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.02960955421503886,
+          "cosine": 0.9998126009615278,
+          "max_abs": 0.151153564453125,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.004056760400508871,
+          "cosine": 0.9999995526521408,
+          "max_abs": 0.1638622283935547,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.011165885337848194,
+          "cosine": 0.9999969608027302,
+          "max_abs": 0.211700439453125,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0026160844700636463,
+          "cosine": 0.9999998624965487,
+          "max_abs": 0.09204483032226562,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0028112212218337953,
+          "cosine": 0.9999995936663802,
+          "max_abs": 0.09500598907470703,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.007858134712942211,
+          "cosine": 0.9999981480151402,
+          "max_abs": 0.12168312072753906,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.007569758758642846,
+          "cosine": 0.9999970969176493,
+          "max_abs": 0.09649372100830078,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.002151771850181278,
+          "cosine": 0.9999998083172473,
+          "max_abs": 0.08537483215332031,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0009700925651938856,
+          "cosine": 0.9999998992992677,
+          "max_abs": 0.07264518737792969,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.002428273145321787,
+          "cosine": 0.9999998147831708,
+          "max_abs": 0.07999038696289062,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0026097237087666435,
+          "cosine": 0.9999996684150181,
+          "max_abs": 0.07465362548828125,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.000999311769274971,
+          "cosine": 0.9999999091971281,
+          "max_abs": 0.06951904296875,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0009575100309928719,
+          "cosine": 0.9999998755451472,
+          "max_abs": 0.07825469970703125,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0045733473411454315,
+          "cosine": 0.9999985289340317,
+          "max_abs": 0.08332443237304688,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0018246962872046125,
+          "cosine": 0.9999995488039525,
+          "max_abs": 0.11269760131835938,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0017982793496184736,
+          "cosine": 0.9999988424011642,
+          "max_abs": 0.0923929214477539,
+          "argmax_match": true
+        }
+      ],
+      "maximum_cpu_logit_nrmse_vs_hf": 0.000579908445093972,
+      "maximum_ane_logit_nrmse_vs_hf": 0.029345578269130163,
+      "cpu_raw_argmax_matches_hf": 25,
+      "ane_raw_argmax_matches_hf": 25,
+      "hf_logit_checks": [
+        {
+          "cpu": {
+            "nrmse": 0.00036608068879730323,
+            "cosine": 0.999999989437224,
+            "max_abs": 0.003258228302001953
+          },
+          "ane": {
+            "nrmse": 0.029345578269130163,
+            "cosine": 0.9999480952861771,
+            "max_abs": 0.2162914276123047
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00017067769704572455,
+            "cosine": 0.9999999980409428,
+            "max_abs": 0.0029211044311523438
+          },
+          "ane": {
+            "nrmse": 0.0015338007925352892,
+            "cosine": 0.9999989085627708,
+            "max_abs": 0.051404476165771484
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 5.613236011036316e-05,
+            "cosine": 0.9999999991129759,
+            "max_abs": 0.0015125274658203125
+          },
+          "ane": {
+            "nrmse": 0.0021623580626977225,
+            "cosine": 0.9999989839833029,
+            "max_abs": 0.053498268127441406
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.0001295541209345771,
+            "cosine": 0.9999999916285918,
+            "max_abs": 0.0024275779724121094
+          },
+          "ane": {
+            "nrmse": 0.008643086680690951,
+            "cosine": 0.9999829877780905,
+            "max_abs": 0.10135221481323242
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00016551161372515476,
+            "cosine": 0.9999999956110235,
+            "max_abs": 0.0024595260620117188
+          },
+          "ane": {
+            "nrmse": 0.005627110318964963,
+            "cosine": 0.9999953665697121,
+            "max_abs": 0.07013201713562012
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00019231296420657126,
+            "cosine": 0.9999999954846316,
+            "max_abs": 0.0016222000122070312
+          },
+          "ane": {
+            "nrmse": 0.008130077568284318,
+            "cosine": 0.9999921240880246,
+            "max_abs": 0.07501792907714844
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.698181812749746e-05,
+            "cosine": 0.999999998163484,
+            "max_abs": 0.001773834228515625
+          },
+          "ane": {
+            "nrmse": 0.02312311028807914,
+            "cosine": 0.9999673054832169,
+            "max_abs": 0.19679737091064453
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00011403594991479917,
+            "cosine": 0.9999999998256476,
+            "max_abs": 0.0024471282958984375
+          },
+          "ane": {
+            "nrmse": 0.0008225666723645112,
+            "cosine": 0.9999997406990261,
+            "max_abs": 0.06792640686035156
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.1798983547736253e-05,
+            "cosine": 0.9999999998823524,
+            "max_abs": 0.0013523101806640625
+          },
+          "ane": {
+            "nrmse": 0.0024095657562231048,
+            "cosine": 0.9999996811822848,
+            "max_abs": 0.11518096923828125
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.000579908445093972,
+            "cosine": 0.9999999260739375,
+            "max_abs": 0.0032345056533813477
+          },
+          "ane": {
+            "nrmse": 0.029056387930249443,
+            "cosine": 0.9998195669402391,
+            "max_abs": 0.1486349105834961
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 3.503096777836269e-05,
+            "cosine": 0.9999999999337656,
+            "max_abs": 0.0015010833740234375
+          },
+          "ane": {
+            "nrmse": 0.0040235280030900674,
+            "cosine": 0.9999995574696964,
+            "max_abs": 0.16245269775390625
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.14721087906878e-05,
+            "cosine": 0.9999999997009079,
+            "max_abs": 0.0018062591552734375
+          },
+          "ane": {
+            "nrmse": 0.011098126859042278,
+            "cosine": 0.9999969942675785,
+            "max_abs": 0.20989418029785156
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.90244404559898e-06,
+            "cosine": 0.9999999999695774,
+            "max_abs": 0.0007839202880859375
+          },
+          "ane": {
+            "nrmse": 0.0026171328359715696,
+            "cosine": 0.9999998630033089,
+            "max_abs": 0.09202003479003906
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 9.145127058730331e-05,
+            "cosine": 0.9999999998309027,
+            "max_abs": 0.0020198822021484375
+          },
+          "ane": {
+            "nrmse": 0.0028966543297089553,
+            "cosine": 0.9999995930545902,
+            "max_abs": 0.09578227996826172
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00011761155323507876,
+            "cosine": 0.9999999995005939,
+            "max_abs": 0.0020503997802734375
+          },
+          "ane": {
+            "nrmse": 0.007973199021395908,
+            "cosine": 0.9999981136584608,
+            "max_abs": 0.12258625030517578
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00012002286854526241,
+            "cosine": 0.9999999990276942,
+            "max_abs": 0.001789093017578125
+          },
+          "ane": {
+            "nrmse": 0.007685736155583061,
+            "cosine": 0.9999970258937035,
+            "max_abs": 0.09713172912597656
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.0259099680905047e-05,
+            "cosine": 0.9999999999042618,
+            "max_abs": 0.00153350830078125
+          },
+          "ane": {
+            "nrmse": 0.0021382524425323855,
+            "cosine": 0.999999806873117,
+            "max_abs": 0.08533859252929688
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.111376894618032e-05,
+            "cosine": 0.9999999999290389,
+            "max_abs": 0.0022735595703125
+          },
+          "ane": {
+            "nrmse": 0.0009080162865090714,
+            "cosine": 0.9999998997051432,
+            "max_abs": 0.0731353759765625
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 4.132136925381991e-05,
+            "cosine": 0.9999999999383812,
+            "max_abs": 0.0014858245849609375
+          },
+          "ane": {
+            "nrmse": 0.0023887534159677632,
+            "cosine": 0.9999998169719794,
+            "max_abs": 0.07894706726074219
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 5.809093565312478e-05,
+            "cosine": 0.9999999998720913,
+            "max_abs": 0.0015077590942382812
+          },
+          "ane": {
+            "nrmse": 0.002555067008967935,
+            "cosine": 0.9999996723095802,
+            "max_abs": 0.07371711730957031
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 1.184002912369615e-05,
+            "cosine": 0.999999999969541,
+            "max_abs": 0.0008907318115234375
+          },
+          "ane": {
+            "nrmse": 0.0009902339286806047,
+            "cosine": 0.9999999102113027,
+            "max_abs": 0.06870269775390625
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.651432316005587e-05,
+            "cosine": 0.9999999999026544,
+            "max_abs": 0.001312255859375
+          },
+          "ane": {
+            "nrmse": 0.0009357511336481244,
+            "cosine": 0.9999998779877121,
+            "max_abs": 0.07746315002441406
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.62906047848776e-05,
+            "cosine": 0.9999999993064552,
+            "max_abs": 0.0015993118286132812
+          },
+          "ane": {
+            "nrmse": 0.004504321873785341,
+            "cosine": 0.9999985634964714,
+            "max_abs": 0.08235359191894531
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00014159352162030706,
+            "cosine": 0.9999999996946844,
+            "max_abs": 0.00336456298828125
+          },
+          "ane": {
+            "nrmse": 0.0017027434103763037,
+            "cosine": 0.9999995560883583,
+            "max_abs": 0.11110496520996094
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.307624587486762e-05,
+            "cosine": 0.9999999991131742,
+            "max_abs": 0.0025663375854492188
+          },
+          "ane": {
+            "nrmse": 0.0017578424329339,
+            "cosine": 0.9999988587785567,
+            "max_abs": 0.09170818328857422
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        }
+      ]
+    },
+    {
+      "audio": "jfk-first-5s",
+      "audio_seconds": 5.0,
+      "audio_sha256": "6f7b022b4670ddcad48cf097e3cc60c8ba54bd15d6a73b3ea776cadbf0b8d610",
+      "cpu_transcript": "And so my fellow Americans ask not",
+      "ane_transcript": "And so my fellow Americans ask not",
+      "encoder_vs_cpu": {
+        "nrmse": 0.013047156648616623,
+        "cosine": 0.9999150113443765,
+        "max_abs": 3.5480287075042725
+      },
+      "encoder_vs_hf": {
+        "nrmse": 0.013155510219228452,
+        "cosine": 0.9999135936002255,
+        "max_abs": 3.7042128145694733
+      },
+      "cpu_encoder_vs_hf": {
+        "nrmse": 0.00030164444252816575,
+        "cosine": 0.9999999545083067,
+        "max_abs": 0.1561841070652008
+      },
+      "decoder_calls": 8,
+      "all_histories_match": true,
+      "raw_argmax_matches": 8,
+      "maximum_logit_nrmse": 0.054918817479061265,
+      "logit_checks": [
+        {
+          "nrmse": 0.023005220048352648,
+          "cosine": 0.9999257185444547,
+          "max_abs": 0.12994766235351562,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.005167773775405929,
+          "cosine": 0.9999866478875851,
+          "max_abs": 0.06241941452026367,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0020792947278284726,
+          "cosine": 0.9999982624597555,
+          "max_abs": 0.057881832122802734,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0052586733532831,
+          "cosine": 0.9999907687785208,
+          "max_abs": 0.08078908920288086,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.006734826951279053,
+          "cosine": 0.9999916833181236,
+          "max_abs": 0.12566232681274414,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.016645845276402015,
+          "cosine": 0.9998661085091789,
+          "max_abs": 0.07263469696044922,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.054918817479061265,
+          "cosine": 0.9992379045176433,
+          "max_abs": 0.22930192947387695,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.009885988959253666,
+          "cosine": 0.9999973841962407,
+          "max_abs": 0.15978622436523438,
+          "argmax_match": true
+        }
+      ],
+      "maximum_cpu_logit_nrmse_vs_hf": 0.0011764653868009533,
+      "maximum_ane_logit_nrmse_vs_hf": 0.05492888012900882,
+      "cpu_raw_argmax_matches_hf": 8,
+      "ane_raw_argmax_matches_hf": 8,
+      "hf_logit_checks": [
+        {
+          "cpu": {
+            "nrmse": 0.0008401735280034014,
+            "cosine": 0.99999990080946,
+            "max_abs": 0.004558086395263672
+          },
+          "ane": {
+            "nrmse": 0.02216843530522157,
+            "cosine": 0.9999306191574032,
+            "max_abs": 0.12736845016479492
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.0011764653868009533,
+            "cosine": 0.9999995915620725,
+            "max_abs": 0.0047686100006103516
+          },
+          "ane": {
+            "nrmse": 0.005252974743721094,
+            "cosine": 0.9999865200428193,
+            "max_abs": 0.05983591079711914
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 4.816777370763738e-05,
+            "cosine": 0.9999999988605452,
+            "max_abs": 0.0020236968994140625
+          },
+          "ane": {
+            "nrmse": 0.0020829423277730066,
+            "cosine": 0.9999982607980197,
+            "max_abs": 0.05809926986694336
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00018877891123606202,
+            "cosine": 0.9999999892126467,
+            "max_abs": 0.0028357505798339844
+          },
+          "ane": {
+            "nrmse": 0.005193464468948652,
+            "cosine": 0.9999907581262714,
+            "max_abs": 0.08046936988830566
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.000165046543393191,
+            "cosine": 0.9999999944288912,
+            "max_abs": 0.0032241344451904297
+          },
+          "ane": {
+            "nrmse": 0.006651982617385379,
+            "cosine": 0.9999915688614845,
+            "max_abs": 0.12760210037231445
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.000429002262209519,
+            "cosine": 0.9999999118310015,
+            "max_abs": 0.0024445056915283203
+          },
+          "ane": {
+            "nrmse": 0.01700875353001055,
+            "cosine": 0.9998602915744083,
+            "max_abs": 0.0728158950805664
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00014036648664255034,
+            "cosine": 0.9999999901533351,
+            "max_abs": 0.001631021499633789
+          },
+          "ane": {
+            "nrmse": 0.05492888012900882,
+            "cosine": 0.9992372530135257,
+            "max_abs": 0.2295513153076172
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00012157537192418167,
+            "cosine": 0.9999999993941204,
+            "max_abs": 0.001750946044921875
+          },
+          "ane": {
+            "nrmse": 0.010003567390802399,
+            "cosine": 0.9999973305918324,
+            "max_abs": 0.1611795425415039
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        }
+      ]
+    },
+    {
+      "audio": "jfk-repeat",
+      "audio_seconds": 23.0,
+      "audio_sha256": "ac545df0bd5e09a8c49b020bbc7a4c3f39e5836fa69a232f1017d1aa512315e4",
+      "cpu_transcript": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country. And so my fellow Americans ask not what your country can do for you ask what you can do for your country.",
+      "ane_transcript": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country. And so my fellow Americans ask not what your country can do for you ask what you can do for your country.",
+      "encoder_vs_cpu": {
+        "nrmse": 0.024618996158498562,
+        "cosine": 0.9996971395653022,
+        "max_abs": 9.746545791625977
+      },
+      "encoder_vs_hf": {
+        "nrmse": 0.02472730720603387,
+        "cosine": 0.9996944687802937,
+        "max_abs": 9.760682106018066
+      },
+      "cpu_encoder_vs_hf": {
+        "nrmse": 0.00030599128408433454,
+        "cosine": 0.9999999531850218,
+        "max_abs": 0.08133411407470703
+      },
+      "decoder_calls": 47,
+      "all_histories_match": true,
+      "raw_argmax_matches": 47,
+      "maximum_logit_nrmse": 0.02732544861415125,
+      "logit_checks": [
+        {
+          "nrmse": 0.0028708721486489165,
+          "cosine": 0.9999981168251558,
+          "max_abs": 0.06756925582885742,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.013830598056633253,
+          "cosine": 0.9999825877109523,
+          "max_abs": 0.11759567260742188,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.005203209193457858,
+          "cosine": 0.9999978017278478,
+          "max_abs": 0.0812997817993164,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.007034597090079843,
+          "cosine": 0.9999909272167132,
+          "max_abs": 0.08942985534667969,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.002120611679209275,
+          "cosine": 0.9999978740223969,
+          "max_abs": 0.0631871223449707,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.004235677809615883,
+          "cosine": 0.9999964936420491,
+          "max_abs": 0.049105167388916016,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.02732544861415125,
+          "cosine": 0.999917149993359,
+          "max_abs": 0.1729588508605957,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0010137987048077478,
+          "cosine": 0.9999997145953772,
+          "max_abs": 0.077301025390625,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0017213515457769738,
+          "cosine": 0.9999997914182175,
+          "max_abs": 0.0650014877319336,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.008578376566896154,
+          "cosine": 0.9999714834103948,
+          "max_abs": 0.06828898191452026,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0036664310647687584,
+          "cosine": 0.9999997642992654,
+          "max_abs": 0.11025047302246094,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.012220905841785083,
+          "cosine": 0.9999961620944223,
+          "max_abs": 0.15908432006835938,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0007087672130347821,
+          "cosine": 0.9999999331734718,
+          "max_abs": 0.060077667236328125,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0019454116646286002,
+          "cosine": 0.9999997470881942,
+          "max_abs": 0.06035614013671875,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.01735320498064759,
+          "cosine": 0.9999919536903467,
+          "max_abs": 0.20229530334472656,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.003785043503934778,
+          "cosine": 0.9999996504593153,
+          "max_abs": 0.12271499633789062,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0013445349595442562,
+          "cosine": 0.9999999311112929,
+          "max_abs": 0.06655120849609375,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0008337816022926361,
+          "cosine": 0.9999999092130174,
+          "max_abs": 0.04977607727050781,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0034291067695464256,
+          "cosine": 0.9999996338181739,
+          "max_abs": 0.08400249481201172,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0009263439640868242,
+          "cosine": 0.999999931704008,
+          "max_abs": 0.057949066162109375,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0005973524851889022,
+          "cosine": 0.9999998816494089,
+          "max_abs": 0.04277992248535156,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.001917055372909941,
+          "cosine": 0.9999989165298322,
+          "max_abs": 0.049370765686035156,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.003846683517819556,
+          "cosine": 0.999999725305285,
+          "max_abs": 0.12140655517578125,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.006167838826862028,
+          "cosine": 0.999999158600328,
+          "max_abs": 0.1545553207397461,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0010850467485252874,
+          "cosine": 0.9999998147062834,
+          "max_abs": 0.04742240905761719,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0008255318815221697,
+          "cosine": 0.9999996809244346,
+          "max_abs": 0.04499626159667969,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0070327920354491345,
+          "cosine": 0.999976243198274,
+          "max_abs": 0.06015205383300781,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.005288712382719304,
+          "cosine": 0.9999864939280584,
+          "max_abs": 0.04721212387084961,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.004931390173338559,
+          "cosine": 0.9999991294570779,
+          "max_abs": 0.06528282165527344,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.00968921314656458,
+          "cosine": 0.9999955529342821,
+          "max_abs": 0.11149024963378906,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0007122387122526908,
+          "cosine": 0.9999998216474818,
+          "max_abs": 0.05608367919921875,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0020893310410173256,
+          "cosine": 0.999999870727798,
+          "max_abs": 0.07303047180175781,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0014132853869001075,
+          "cosine": 0.9999995714015155,
+          "max_abs": 0.05625009536743164,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0015558595017110012,
+          "cosine": 0.9999999265558751,
+          "max_abs": 0.06772994995117188,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.004695917724805314,
+          "cosine": 0.9999995404456784,
+          "max_abs": 0.09312248229980469,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0022145376313034244,
+          "cosine": 0.9999999164084712,
+          "max_abs": 0.07989692687988281,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0014987786728458369,
+          "cosine": 0.9999998572147234,
+          "max_abs": 0.06386184692382812,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.006842410560571433,
+          "cosine": 0.9999989397110246,
+          "max_abs": 0.11359691619873047,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0006957907639304394,
+          "cosine": 0.9999997661356739,
+          "max_abs": 0.14021682739257812,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0018785719855704587,
+          "cosine": 0.9999999399796341,
+          "max_abs": 0.09515762329101562,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0006357814342393545,
+          "cosine": 0.999999892741302,
+          "max_abs": 0.04842567443847656,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0012575397433003013,
+          "cosine": 0.9999997562025739,
+          "max_abs": 0.057723045349121094,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.00047996722618039823,
+          "cosine": 0.9999999336283896,
+          "max_abs": 0.04587364196777344,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0016115128288245158,
+          "cosine": 0.9999998985368412,
+          "max_abs": 0.062442779541015625,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0006893479933673313,
+          "cosine": 0.9999997624733561,
+          "max_abs": 0.036635398864746094,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0008250942478811213,
+          "cosine": 0.9999997244656758,
+          "max_abs": 0.0858612060546875,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.002991875602127068,
+          "cosine": 0.9999989852366731,
+          "max_abs": 0.11054229736328125,
+          "argmax_match": true
+        }
+      ],
+      "maximum_cpu_logit_nrmse_vs_hf": 0.0007318585306649823,
+      "maximum_ane_logit_nrmse_vs_hf": 0.027288986465946415,
+      "cpu_raw_argmax_matches_hf": 47,
+      "ane_raw_argmax_matches_hf": 47,
+      "hf_logit_checks": [
+        {
+          "cpu": {
+            "nrmse": 0.00011527962039620668,
+            "cosine": 0.9999999990712902,
+            "max_abs": 0.0018320083618164062
+          },
+          "ane": {
+            "nrmse": 0.002781093884941694,
+            "cosine": 0.9999981505817185,
+            "max_abs": 0.06646537780761719
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00011242364477171953,
+            "cosine": 0.9999999969993545,
+            "max_abs": 0.0022170543670654297
+          },
+          "ane": {
+            "nrmse": 0.013743191305136696,
+            "cosine": 0.9999827922664091,
+            "max_abs": 0.11715412139892578
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00013322367975501066,
+            "cosine": 0.999999998558367,
+            "max_abs": 0.0020780563354492188
+          },
+          "ane": {
+            "nrmse": 0.005083339503618336,
+            "cosine": 0.99999784799873,
+            "max_abs": 0.08127403259277344
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00018239958627647452,
+            "cosine": 0.9999999910452367,
+            "max_abs": 0.003080606460571289
+          },
+          "ane": {
+            "nrmse": 0.007163549636064508,
+            "cosine": 0.999990708092057,
+            "max_abs": 0.08969616889953613
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00018143237354122755,
+            "cosine": 0.9999999952197055,
+            "max_abs": 0.0025844573974609375
+          },
+          "ane": {
+            "nrmse": 0.0020943940002221342,
+            "cosine": 0.9999978653255898,
+            "max_abs": 0.06378626823425293
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00033180519903398494,
+            "cosine": 0.9999999866374434,
+            "max_abs": 0.002312183380126953
+          },
+          "ane": {
+            "nrmse": 0.0045256685962664625,
+            "cosine": 0.999996223828357,
+            "max_abs": 0.05025458335876465
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 8.451569177670217e-05,
+            "cosine": 0.9999999969494779,
+            "max_abs": 0.0015265941619873047
+          },
+          "ane": {
+            "nrmse": 0.027288986465946415,
+            "cosine": 0.999917344766887,
+            "max_abs": 0.17306756973266602
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00010063382020204786,
+            "cosine": 0.9999999998333006,
+            "max_abs": 0.0023403167724609375
+          },
+          "ane": {
+            "nrmse": 0.0009521411225392206,
+            "cosine": 0.99999971323822,
+            "max_abs": 0.07550048828125
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 1.7073419085969267e-05,
+            "cosine": 0.9999999998648642,
+            "max_abs": 0.0012607574462890625
+          },
+          "ane": {
+            "nrmse": 0.0017272508679087447,
+            "cosine": 0.9999997885935771,
+            "max_abs": 0.06563758850097656
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.0005438356639389916,
+            "cosine": 0.9999998926862069,
+            "max_abs": 0.003061532974243164
+          },
+          "ane": {
+            "nrmse": 0.008175561058899486,
+            "cosine": 0.9999737528613952,
+            "max_abs": 0.06739485263824463
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 4.5551469391440584e-05,
+            "cosine": 0.9999999999381044,
+            "max_abs": 0.00162506103515625
+          },
+          "ane": {
+            "nrmse": 0.003622599521490787,
+            "cosine": 0.9999997665060201,
+            "max_abs": 0.1099700927734375
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00011359103291861055,
+            "cosine": 0.9999999995045974,
+            "max_abs": 0.0022802352905273438
+          },
+          "ane": {
+            "nrmse": 0.01211115227277235,
+            "cosine": 0.9999962202398021,
+            "max_abs": 0.15768671035766602
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.3010931507356403e-05,
+            "cosine": 0.9999999999661943,
+            "max_abs": 0.0011768341064453125
+          },
+          "ane": {
+            "nrmse": 0.0007275621919306222,
+            "cosine": 0.9999999329647355,
+            "max_abs": 0.05984687805175781
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00010703191700200552,
+            "cosine": 0.999999999781508,
+            "max_abs": 0.0020599365234375
+          },
+          "ane": {
+            "nrmse": 0.0020452262298348975,
+            "cosine": 0.9999997438809846,
+            "max_abs": 0.06117057800292969
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00018538986842144486,
+            "cosine": 0.9999999989821969,
+            "max_abs": 0.0024771690368652344
+          },
+          "ane": {
+            "nrmse": 0.017540198093356215,
+            "cosine": 0.9999917977308418,
+            "max_abs": 0.2046051025390625
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 3.556400082724493e-05,
+            "cosine": 0.9999999999152104,
+            "max_abs": 0.002193450927734375
+          },
+          "ane": {
+            "nrmse": 0.00381870633569728,
+            "cosine": 0.999999645665706,
+            "max_abs": 0.12328147888183594
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 4.1223629957089255e-05,
+            "cosine": 0.9999999999620638,
+            "max_abs": 0.00171661376953125
+          },
+          "ane": {
+            "nrmse": 0.0013841925175265442,
+            "cosine": 0.9999999298145822,
+            "max_abs": 0.06772613525390625
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 1.1573788334288398e-05,
+            "cosine": 0.9999999999580831,
+            "max_abs": 0.00086212158203125
+          },
+          "ane": {
+            "nrmse": 0.0008278097321404537,
+            "cosine": 0.999999909122336,
+            "max_abs": 0.04942893981933594
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.552110787025077e-05,
+            "cosine": 0.9999999998939995,
+            "max_abs": 0.0011453628540039062
+          },
+          "ane": {
+            "nrmse": 0.0034081107790119116,
+            "cosine": 0.9999996359767905,
+            "max_abs": 0.08398723602294922
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.842528097684639e-06,
+            "cosine": 0.9999999999762492,
+            "max_abs": 0.0008373260498046875
+          },
+          "ane": {
+            "nrmse": 0.0009297620912183022,
+            "cosine": 0.9999999317212915,
+            "max_abs": 0.0582122802734375
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 1.80485971544869e-05,
+            "cosine": 0.9999999998891923,
+            "max_abs": 0.0015087127685546875
+          },
+          "ane": {
+            "nrmse": 0.0006029454878166007,
+            "cosine": 0.9999998818806393,
+            "max_abs": 0.0434417724609375
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.000125366691702803,
+            "cosine": 0.9999999982156172,
+            "max_abs": 0.002227306365966797
+          },
+          "ane": {
+            "nrmse": 0.00183515255455515,
+            "cosine": 0.999998941087027,
+            "max_abs": 0.04790973663330078
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.716862556181616e-05,
+            "cosine": 0.9999999999000266,
+            "max_abs": 0.0017681121826171875
+          },
+          "ane": {
+            "nrmse": 0.00386950771571139,
+            "cosine": 0.9999997247485882,
+            "max_abs": 0.12187576293945312
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.938420039352902e-05,
+            "cosine": 0.9999999997231483,
+            "max_abs": 0.0017499923706054688
+          },
+          "ane": {
+            "nrmse": 0.006184652858443387,
+            "cosine": 0.9999991604009487,
+            "max_abs": 0.15444374084472656
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00011053145608929886,
+            "cosine": 0.9999999997180831,
+            "max_abs": 0.0023021697998046875
+          },
+          "ane": {
+            "nrmse": 0.000995484891533988,
+            "cosine": 0.9999998168196677,
+            "max_abs": 0.04604148864746094
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00011437982423569639,
+            "cosine": 0.9999999994338735,
+            "max_abs": 0.00240325927734375
+          },
+          "ane": {
+            "nrmse": 0.0008070252471698368,
+            "cosine": 0.9999996792471064,
+            "max_abs": 0.04435539245605469
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00025155155553560605,
+            "cosine": 0.9999999699395793,
+            "max_abs": 0.001819312572479248
+          },
+          "ane": {
+            "nrmse": 0.007151821811299349,
+            "cosine": 0.9999754777874564,
+            "max_abs": 0.06094694137573242
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.0007318585306649823,
+            "cosine": 0.999999777525902,
+            "max_abs": 0.002739429473876953
+          },
+          "ane": {
+            "nrmse": 0.005556277217868815,
+            "cosine": 0.9999853846865648,
+            "max_abs": 0.0466541051864624
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00011248557656406296,
+            "cosine": 0.9999999994587082,
+            "max_abs": 0.0017905235290527344
+          },
+          "ane": {
+            "nrmse": 0.005041121752474297,
+            "cosine": 0.9999991018156364,
+            "max_abs": 0.06634759902954102
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 6.0718826330609526e-05,
+            "cosine": 0.9999999993013341,
+            "max_abs": 0.001459360122680664
+          },
+          "ane": {
+            "nrmse": 0.009640504426639262,
+            "cosine": 0.9999955794445422,
+            "max_abs": 0.1116952896118164
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 5.375799462141998e-05,
+            "cosine": 0.9999999999286959,
+            "max_abs": 0.001827239990234375
+          },
+          "ane": {
+            "nrmse": 0.0007450973846663956,
+            "cosine": 0.9999998194272809,
+            "max_abs": 0.057437896728515625
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.2891682587684714e-05,
+            "cosine": 0.9999999999263065,
+            "max_abs": 0.0014438629150390625
+          },
+          "ane": {
+            "nrmse": 0.0021089877210563926,
+            "cosine": 0.9999998688984518,
+            "max_abs": 0.07369232177734375
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 5.305294873116216e-05,
+            "cosine": 0.9999999994345564,
+            "max_abs": 0.0017786026000976562
+          },
+          "ane": {
+            "nrmse": 0.0013858367747804905,
+            "cosine": 0.9999995668853658,
+            "max_abs": 0.05603837966918945
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 1.1942972879709633e-05,
+            "cosine": 0.9999999999747877,
+            "max_abs": 0.0008716583251953125
+          },
+          "ane": {
+            "nrmse": 0.0015466627347884626,
+            "cosine": 0.9999999264097483,
+            "max_abs": 0.067596435546875
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.416682765916016e-05,
+            "cosine": 0.9999999998934755,
+            "max_abs": 0.001354217529296875
+          },
+          "ane": {
+            "nrmse": 0.004676766451754279,
+            "cosine": 0.9999995422502282,
+            "max_abs": 0.0930337905883789
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 1.1576722108029566e-05,
+            "cosine": 0.9999999999749787,
+            "max_abs": 0.00078582763671875
+          },
+          "ane": {
+            "nrmse": 0.0022055283187751525,
+            "cosine": 0.9999999164594435,
+            "max_abs": 0.07960319519042969
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 5.5194187747595764e-05,
+            "cosine": 0.9999999999335396,
+            "max_abs": 0.0019092559814453125
+          },
+          "ane": {
+            "nrmse": 0.0014487362866423704,
+            "cosine": 0.9999998569412459,
+            "max_abs": 0.063018798828125
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.0001979812700630575,
+            "cosine": 0.9999999993089875,
+            "max_abs": 0.0029191970825195312
+          },
+          "ane": {
+            "nrmse": 0.007039880103314046,
+            "cosine": 0.9999988972755277,
+            "max_abs": 0.11606788635253906
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.021310079785166e-05,
+            "cosine": 0.9999999999443436,
+            "max_abs": 0.00130462646484375
+          },
+          "ane": {
+            "nrmse": 0.0006940799791118503,
+            "cosine": 0.9999997652653492,
+            "max_abs": 0.1401844024658203
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.058959326536058e-05,
+            "cosine": 0.9999999999779091,
+            "max_abs": 0.001129150390625
+          },
+          "ane": {
+            "nrmse": 0.0018981423097468207,
+            "cosine": 0.9999999391257254,
+            "max_abs": 0.0958404541015625
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 1.0051390416326542e-05,
+            "cosine": 0.9999999999556843,
+            "max_abs": 0.00093841552734375
+          },
+          "ane": {
+            "nrmse": 0.0006343680924788344,
+            "cosine": 0.9999998921120438,
+            "max_abs": 0.048740386962890625
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 1.2360720992871675e-05,
+            "cosine": 0.9999999999251254,
+            "max_abs": 0.000919342041015625
+          },
+          "ane": {
+            "nrmse": 0.0012564511138903555,
+            "cosine": 0.9999997557442645,
+            "max_abs": 0.057618141174316406
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.468652779415008e-06,
+            "cosine": 0.9999999999801523,
+            "max_abs": 0.000652313232421875
+          },
+          "ane": {
+            "nrmse": 0.0004781942584615992,
+            "cosine": 0.9999999332327397,
+            "max_abs": 0.04605674743652344
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 1.4980694641164192e-05,
+            "cosine": 0.9999999999229513,
+            "max_abs": 0.0014400482177734375
+          },
+          "ane": {
+            "nrmse": 0.0016197155320743896,
+            "cosine": 0.9999998982740389,
+            "max_abs": 0.0626068115234375
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.2882948046769123e-05,
+            "cosine": 0.9999999997410043,
+            "max_abs": 0.001308441162109375
+          },
+          "ane": {
+            "nrmse": 0.0006897377570740557,
+            "cosine": 0.9999997622362753,
+            "max_abs": 0.03682422637939453
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 4.254380165491145e-05,
+            "cosine": 0.9999999999190243,
+            "max_abs": 0.0016298294067382812
+          },
+          "ane": {
+            "nrmse": 0.0008424742323675122,
+            "cosine": 0.9999997254138753,
+            "max_abs": 0.08611869812011719
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.992652151453878e-05,
+            "cosine": 0.9999999995268248,
+            "max_abs": 0.002353668212890625
+          },
+          "ane": {
+            "nrmse": 0.0030555720721321053,
+            "cosine": 0.9999989889250828,
+            "max_abs": 0.11127853393554688
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        }
+      ]
+    }
+  ],
+  "backends": {
+    "cpu_cpu": {
+      "runs": [
+        {
+          "phase": "measure",
+          "index": 1,
+          "wall_ms": 381.204721,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 4.26,
+          "sample_ms": 10.82,
+          "sample_units": 1,
+          "encode_ms": 275.37,
+          "encode_units": 1,
+          "decode_ms": 85.75,
+          "decode_units": 24,
+          "batchd_ms": 4.44,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 90.19,
+          "decode_ms_per_token": 3.5729166666666665,
+          "rtf": 0.034654974636363634,
+          "round": 1
+        },
+        {
+          "phase": "measure",
+          "index": 2,
+          "wall_ms": 377.697683,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 4.24,
+          "sample_ms": 10.77,
+          "sample_units": 1,
+          "encode_ms": 276.47,
+          "encode_units": 1,
+          "decode_ms": 81.36,
+          "decode_units": 24,
+          "batchd_ms": 4.3,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 85.66,
+          "decode_ms_per_token": 3.39,
+          "rtf": 0.034336153,
+          "round": 1
+        },
+        {
+          "phase": "measure",
+          "index": 3,
+          "wall_ms": 380.782976,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 4.22,
+          "sample_ms": 10.77,
+          "sample_units": 1,
+          "encode_ms": 274.56,
+          "encode_units": 1,
+          "decode_ms": 86.31,
+          "decode_units": 24,
+          "batchd_ms": 4.36,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 90.67,
+          "decode_ms_per_token": 3.59625,
+          "rtf": 0.034616634181818186,
+          "round": 1
+        },
+        {
+          "phase": "measure",
+          "index": 4,
+          "wall_ms": 376.756738,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 4.25,
+          "sample_ms": 10.77,
+          "sample_units": 1,
+          "encode_ms": 275.35,
+          "encode_units": 1,
+          "decode_ms": 81.46,
+          "decode_units": 24,
+          "batchd_ms": 4.36,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 85.82,
+          "decode_ms_per_token": 3.3941666666666666,
+          "rtf": 0.03425061254545454,
+          "round": 1
+        },
+        {
+          "phase": "measure",
+          "index": 5,
+          "wall_ms": 375.789375,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 4.2,
+          "sample_ms": 10.77,
+          "sample_units": 1,
+          "encode_ms": 274.96,
+          "encode_units": 1,
+          "decode_ms": 81.02,
+          "decode_units": 24,
+          "batchd_ms": 4.29,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 85.31,
+          "decode_ms_per_token": 3.375833333333333,
+          "rtf": 0.034162670454545456,
+          "round": 1
+        },
+        {
+          "phase": "measure",
+          "index": 1,
+          "wall_ms": 427.636816,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.16,
+          "sample_ms": 10.77,
+          "sample_units": 1,
+          "encode_ms": 316.85,
+          "encode_units": 1,
+          "decode_ms": 88.48,
+          "decode_units": 24,
+          "batchd_ms": 5.82,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 94.30000000000001,
+          "decode_ms_per_token": 3.686666666666667,
+          "rtf": 0.03887607418181818,
+          "round": 2
+        },
+        {
+          "phase": "measure",
+          "index": 2,
+          "wall_ms": 379.21158,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 4.15,
+          "sample_ms": 10.77,
+          "sample_units": 1,
+          "encode_ms": 275.67,
+          "encode_units": 1,
+          "decode_ms": 83.73,
+          "decode_units": 24,
+          "batchd_ms": 4.32,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 88.05000000000001,
+          "decode_ms_per_token": 3.48875,
+          "rtf": 0.03447378,
+          "round": 2
+        },
+        {
+          "phase": "measure",
+          "index": 3,
+          "wall_ms": 382.958156,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 4.14,
+          "sample_ms": 10.75,
+          "sample_units": 1,
+          "encode_ms": 278.62,
+          "encode_units": 1,
+          "decode_ms": 84.51,
+          "decode_units": 24,
+          "batchd_ms": 4.39,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 88.9,
+          "decode_ms_per_token": 3.52125,
+          "rtf": 0.034814377818181814,
+          "round": 2
+        },
+        {
+          "phase": "measure",
+          "index": 4,
+          "wall_ms": 382.181457,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 4.17,
+          "sample_ms": 10.79,
+          "sample_units": 1,
+          "encode_ms": 277.4,
+          "encode_units": 1,
+          "decode_ms": 84.92,
+          "decode_units": 24,
+          "batchd_ms": 4.33,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 89.25,
+          "decode_ms_per_token": 3.5383333333333336,
+          "rtf": 0.03474376881818182,
+          "round": 2
+        },
+        {
+          "phase": "measure",
+          "index": 5,
+          "wall_ms": 375.666418,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 4.14,
+          "sample_ms": 10.78,
+          "sample_units": 1,
+          "encode_ms": 274.69,
+          "encode_units": 1,
+          "decode_ms": 81.14,
+          "decode_units": 24,
+          "batchd_ms": 4.35,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 85.49,
+          "decode_ms_per_token": 3.3808333333333334,
+          "rtf": 0.03415149254545455,
+          "round": 2
+        }
+      ],
+      "warmups": [
+        {
+          "phase": "warmup",
+          "index": 1,
+          "wall_ms": 376.74103,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 4.32,
+          "sample_ms": 10.8,
+          "sample_units": 1,
+          "encode_ms": 275.54,
+          "encode_units": 1,
+          "decode_ms": 81.09,
+          "decode_units": 24,
+          "batchd_ms": 4.38,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 85.47,
+          "decode_ms_per_token": 3.37875,
+          "rtf": 0.034249184545454545,
+          "round": 1
+        },
+        {
+          "phase": "warmup",
+          "index": 2,
+          "wall_ms": 379.318287,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 4.24,
+          "sample_ms": 10.74,
+          "sample_units": 1,
+          "encode_ms": 275.28,
+          "encode_units": 1,
+          "decode_ms": 84.29,
+          "decode_units": 24,
+          "batchd_ms": 4.2,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 88.49000000000001,
+          "decode_ms_per_token": 3.5120833333333334,
+          "rtf": 0.03448348063636364,
+          "round": 1
+        },
+        {
+          "phase": "warmup",
+          "index": 1,
+          "wall_ms": 457.220676,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.36,
+          "sample_ms": 13.52,
+          "sample_units": 1,
+          "encode_ms": 343.45,
+          "encode_units": 1,
+          "decode_ms": 89.32,
+          "decode_units": 24,
+          "batchd_ms": 4.84,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 94.16,
+          "decode_ms_per_token": 3.7216666666666662,
+          "rtf": 0.041565516000000004,
+          "round": 2
+        },
+        {
+          "phase": "warmup",
+          "index": 2,
+          "wall_ms": 539.96071,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.2,
+          "sample_ms": 13.48,
+          "sample_units": 1,
+          "encode_ms": 368.6,
+          "encode_units": 1,
+          "decode_ms": 146.68,
+          "decode_units": 24,
+          "batchd_ms": 5.32,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 152.0,
+          "decode_ms_per_token": 6.111666666666667,
+          "rtf": 0.049087337272727266,
+          "round": 2
+        }
+      ],
+      "median": {
+        "encode_ms": 275.52,
+        "decoder_ms": 88.47500000000001,
+        "decode_ms": 84.12,
+        "batchd_ms": 4.355,
+        "prompt_ms": 0.0,
+        "decode_ms_per_token": 3.505,
+        "wall_ms": 379.99727800000005,
+        "rtf": 0.034545207090909094
+      },
+      "wall_range_ms": [
+        375.666418,
+        427.636816
+      ]
+    },
+    "ane_complete_cpu": {
+      "runs": [
+        {
+          "phase": "measure",
+          "index": 1,
+          "wall_ms": 157.356174,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.19,
+          "sample_ms": 13.42,
+          "sample_units": 1,
+          "encode_ms": 50.22,
+          "encode_units": 1,
+          "decode_ms": 83.35,
+          "decode_units": 24,
+          "batchd_ms": 4.51,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 87.86,
+          "decode_ms_per_token": 3.4729166666666664,
+          "rtf": 0.014305106727272728,
+          "round": 1
+        },
+        {
+          "phase": "measure",
+          "index": 2,
+          "wall_ms": 157.073719,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.22,
+          "sample_ms": 13.41,
+          "sample_units": 1,
+          "encode_ms": 49.92,
+          "encode_units": 1,
+          "decode_ms": 83.36,
+          "decode_units": 24,
+          "batchd_ms": 4.5,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 87.86,
+          "decode_ms_per_token": 3.473333333333333,
+          "rtf": 0.014279429000000001,
+          "round": 1
+        },
+        {
+          "phase": "measure",
+          "index": 3,
+          "wall_ms": 157.092428,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.18,
+          "sample_ms": 13.43,
+          "sample_units": 1,
+          "encode_ms": 49.93,
+          "encode_units": 1,
+          "decode_ms": 83.39,
+          "decode_units": 24,
+          "batchd_ms": 4.5,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 87.89,
+          "decode_ms_per_token": 3.4745833333333334,
+          "rtf": 0.01428112981818182,
+          "round": 1
+        },
+        {
+          "phase": "measure",
+          "index": 4,
+          "wall_ms": 156.937887,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.18,
+          "sample_ms": 13.41,
+          "sample_units": 1,
+          "encode_ms": 49.75,
+          "encode_units": 1,
+          "decode_ms": 83.42,
+          "decode_units": 24,
+          "batchd_ms": 4.5,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 87.92,
+          "decode_ms_per_token": 3.4758333333333336,
+          "rtf": 0.014267080636363635,
+          "round": 1
+        },
+        {
+          "phase": "measure",
+          "index": 5,
+          "wall_ms": 157.288842,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.16,
+          "sample_ms": 13.49,
+          "sample_units": 1,
+          "encode_ms": 49.98,
+          "encode_units": 1,
+          "decode_ms": 83.48,
+          "decode_units": 24,
+          "batchd_ms": 4.5,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 87.98,
+          "decode_ms_per_token": 3.4783333333333335,
+          "rtf": 0.014298985636363636,
+          "round": 1
+        },
+        {
+          "phase": "measure",
+          "index": 1,
+          "wall_ms": 157.776169,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.12,
+          "sample_ms": 13.49,
+          "sample_units": 1,
+          "encode_ms": 50.0,
+          "encode_units": 1,
+          "decode_ms": 83.99,
+          "decode_units": 24,
+          "batchd_ms": 4.5,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 88.49,
+          "decode_ms_per_token": 3.4995833333333333,
+          "rtf": 0.014343288090909092,
+          "round": 2
+        },
+        {
+          "phase": "measure",
+          "index": 2,
+          "wall_ms": 157.764919,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.2,
+          "sample_ms": 13.48,
+          "sample_units": 1,
+          "encode_ms": 49.91,
+          "encode_units": 1,
+          "decode_ms": 84.02,
+          "decode_units": 24,
+          "batchd_ms": 4.5,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 88.52,
+          "decode_ms_per_token": 3.500833333333333,
+          "rtf": 0.014342265363636362,
+          "round": 2
+        },
+        {
+          "phase": "measure",
+          "index": 3,
+          "wall_ms": 157.829668,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.09,
+          "sample_ms": 13.48,
+          "sample_units": 1,
+          "encode_ms": 50.13,
+          "encode_units": 1,
+          "decode_ms": 83.97,
+          "decode_units": 24,
+          "batchd_ms": 4.5,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 88.47,
+          "decode_ms_per_token": 3.49875,
+          "rtf": 0.014348151636363635,
+          "round": 2
+        },
+        {
+          "phase": "measure",
+          "index": 4,
+          "wall_ms": 157.587463,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.08,
+          "sample_ms": 13.48,
+          "sample_units": 1,
+          "encode_ms": 49.96,
+          "encode_units": 1,
+          "decode_ms": 83.89,
+          "decode_units": 24,
+          "batchd_ms": 4.49,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 88.38,
+          "decode_ms_per_token": 3.495416666666667,
+          "rtf": 0.014326133000000001,
+          "round": 2
+        },
+        {
+          "phase": "measure",
+          "index": 5,
+          "wall_ms": 160.552048,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.11,
+          "sample_ms": 13.48,
+          "sample_units": 1,
+          "encode_ms": 50.04,
+          "encode_units": 1,
+          "decode_ms": 86.62,
+          "decode_units": 24,
+          "batchd_ms": 4.64,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 91.26,
+          "decode_ms_per_token": 3.609166666666667,
+          "rtf": 0.014595640727272728,
+          "round": 2
+        }
+      ],
+      "warmups": [
+        {
+          "phase": "warmup",
+          "index": 1,
+          "wall_ms": 157.879959,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.29,
+          "sample_ms": 13.45,
+          "sample_units": 1,
+          "encode_ms": 50.38,
+          "encode_units": 1,
+          "decode_ms": 83.47,
+          "decode_units": 24,
+          "batchd_ms": 4.61,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 88.08,
+          "decode_ms_per_token": 3.4779166666666668,
+          "rtf": 0.014352723545454547,
+          "round": 1
+        },
+        {
+          "phase": "warmup",
+          "index": 2,
+          "wall_ms": 157.562505,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.3,
+          "sample_ms": 13.5,
+          "sample_units": 1,
+          "encode_ms": 49.94,
+          "encode_units": 1,
+          "decode_ms": 83.63,
+          "decode_units": 24,
+          "batchd_ms": 4.51,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 88.14,
+          "decode_ms_per_token": 3.484583333333333,
+          "rtf": 0.01432386409090909,
+          "round": 1
+        },
+        {
+          "phase": "warmup",
+          "index": 1,
+          "wall_ms": 158.417077,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.27,
+          "sample_ms": 13.51,
+          "sample_units": 1,
+          "encode_ms": 50.31,
+          "encode_units": 1,
+          "decode_ms": 84.07,
+          "decode_units": 24,
+          "batchd_ms": 4.57,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 88.63999999999999,
+          "decode_ms_per_token": 3.5029166666666662,
+          "rtf": 0.014401552454545455,
+          "round": 2
+        },
+        {
+          "phase": "warmup",
+          "index": 2,
+          "wall_ms": 162.387941,
+          "transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+          "mel_ms": 5.22,
+          "sample_ms": 13.52,
+          "sample_units": 1,
+          "encode_ms": 49.97,
+          "encode_units": 1,
+          "decode_ms": 88.5,
+          "decode_units": 24,
+          "batchd_ms": 4.51,
+          "batchd_units": 2,
+          "prompt_ms": 0.0,
+          "prompt_units": 1,
+          "decoder_ms": 93.01,
+          "decode_ms_per_token": 3.6875,
+          "rtf": 0.014762540090909092,
+          "round": 2
+        }
+      ],
+      "median": {
+        "encode_ms": 49.97,
+        "decoder_ms": 88.18,
+        "decode_ms": 83.685,
+        "batchd_ms": 4.5,
+        "prompt_ms": 0.0,
+        "decode_ms_per_token": 3.4868750000000004,
+        "wall_ms": 157.4718185,
+        "rtf": 0.014315619863636365
+      },
+      "wall_range_ms": [
+        156.937887,
+        160.552048
+      ]
+    }
+  },
+  "diagnostic_timings_requested": true,
+  "numerical_failures": [
+    "full decoder logit gate failed: jfk",
+    "independent HF full decoder logit gate failed: jfk",
+    "full decoder logit gate failed: jfk-first-5s",
+    "independent HF full decoder logit gate failed: jfk-first-5s",
+    "full decoder logit gate failed: jfk-repeat",
+    "independent HF full decoder logit gate failed: jfk-repeat"
+  ],
+  "timings_accepted": false,
+  "payload_sha256": {
+    "commands": "4d617ef0a7e9013c3a66a25e77403ba08fbac3453c7d14266ab415fcadd92734",
+    "coefficients": "9c7c3a210bb565db38be08c463be16e3ab22a11fe5e0d933e9666f1d2c351bfb",
+    "constants": "70d12f5f1d79ccf50e4c73d3ed1ecd0df36ed0241223026622e5d26f66094ed1",
+    "positions": "37c1c23c805ce506ccd01bb1e1187b275ac2ab1b08304d4fa77a850e1efcd238"
+  },
+  "binary_sha256": "57d1b3296c6c70ae657a0796fecd5bc8f40eaa20ba5a52cb930c7fa9b0bfaf0f",
+  "driver_sha256": "ea8b8f8430a0c945022aaa95455086f3e7579f5c8c10985e35842f09786a5487",
+  "library_sha256": {
+    "libwhisper.so": "22e5aa21670681168c76901de1a27f16eb0205ce42e52bebece9544cf8823d07",
+    "libggml.so": "f115c4bb1cd6d3ba5bfc2e1540124a2182b44a4e4b3f78b846cd5b4b4eb737cf",
+    "libggml-cpu.so": "c03462fd1904248d30dd61678735eaa52899956e7d83b5fb9a107a5d173e2587",
+    "libggml-base.so": "9cd337348f73d79454d2818813b1c563b06b2f758827af99491b592dbb9bf928"
+  },
+  "source_sha256": {
+    "whisper/asahi_encoder.h": "6457df1dcc91d6298afb2f09fd2b4aeee4967d28f93c57312875c35645c15d36",
+    "whisper/asahi_encoder.cpp": "7372e24fb0afc1c209a4bc228eebc7073535343c6d136fc3d6977db93d915dd8",
+    "whisper/asahi_full_encoder.cpp": "7bb6ad20fddf01984e9198817987294226c5c071bdc01486bfe52f2f8918c0fd",
+    "whisper/encoder_kernel.py": "7334404d1df1cd8fdd6d2c4612488272fc32a20f7c681758159bb8194a22fe2d",
+    "whisper/kernels/tiny-en-encoder/meta.json": "36e15c62615426adc1a718963bf6fbbb1ec1a6e0c6c7583a207c22895a2548c6",
+    "whisper/scripts/prepare_asahi.py": "d5f3156ae28f4e4d63d2d8d6be9e027d6645c40eb5b6898b32f94b420d409188",
+    "whisper/scripts/benchmark_asahi.py": "bcbb0d3b0022a42cfa7ea422ea95dddccf94885ecfb04be55508ffef5c3e0e42",
+    "whisper/scripts/benchmark_whisper.cpp": "38dff66525e25391e0fa61dce384e3af91a045ef125e213537bec1e6d482f3dd",
+    "whisper/scripts/verify_asahi_matrices.py": "ddfa9e0a0ffa5f362b73a366820fdf84a50f5d98e9724d030945514fcf743897",
+    "qwen35/ane_matmul.c": "9e705d4dee4e73f51150c6b193c3dfd0b5554feebd32f8a2539b84e85cda196f",
+    "qwen35/ane_matmul.h": "4b4743921c7906797aff79942adadb749c4bf322bbadb6fad81ef96ebbf8973d",
+    "qwen35/linear_template.h": "b7806029cc215b8a70ff3e14d4dd188988a49b24831b4909de82aea6e0e4d680",
+    "whisper/vendor/whisper-asahi/src/whisper.cpp": "ffa8e1240ba9cd8d5a2795e3d4291e9436e4f7abfc6739bcdd05828052472b39",
+    "whisper/vendor/whisper-asahi/ggml/src/ggml-cpu/simd-mappings.h": "f83b0de9f5dfff92092c2bab9ec718450884dde77d0f9809f03a62e053d4ff88",
+    "whisper/vendor/whisper-asahi/ggml/src/ggml-cpu/llamafile/sgemm.cpp": "6d35a9d1882cd9ed0e7f31e94f9a005f50816f659568d3984cf97e0db58a7981",
+    "whisper/vendor/whisper-asahi/ggml/src/ggml-cpu/simd-gemm.h": "41763b5f5c39bfc097d75a17b9d8192a705c39de11c55cb3ba0f40f20b2f0c97",
+    "whisper/vendor/whisper-asahi/src/CMakeLists.txt": "70c73f550ffd6f60b284a4728e3e821bc5204297bfb34449437fd8d359d07836"
+  },
+  "artifacts": {
+    "jfk.wav": "d7d4e74b8a333ed02186008bc109a1b1a19d16da668bd56e785d80d69a16a72f",
+    "jfk-hf-encoder.npy": "d1fb3b1170e7dacba2caa346df036719c3b898222e9be568c7b47a926f385b95",
+    "jfk-first-5s.wav": "6f7b022b4670ddcad48cf097e3cc60c8ba54bd15d6a73b3ea776cadbf0b8d610",
+    "jfk-first-5s-hf-encoder.npy": "9f2630cb15c2119270ce74ac5b02ece15f2acc5a311ce97d7c56b41559364cb4",
+    "jfk-repeat.wav": "ac545df0bd5e09a8c49b020bbc7a4c3f39e5836fa69a232f1017d1aa512315e4",
+    "jfk-repeat-hf-encoder.npy": "cd0cb9cbf0c0e7b788a517dbdd1c81d2a93fb1a8c05e7c3ab4d6b2fcf8c267cf",
+    "driver-build.log": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "audio.f32": "ebd52851100536db02d12c49fddd010372dcdc70243562e057553d476b706ae0",
+    "cpu_cpu-1.log": "ebfe55e8f150aa7ffba4d98a2a8bbc27317e725a53b4b0d2812cb5cb73eb1cd9",
+    "ane_complete_cpu-1.log": "30cd2762dc09d9a221071b33e5a00bf72f1ff54314c27c6644ac846baab157df",
+    "ane_complete_cpu-2.log": "18c9f1fa1686a1f957eaea08199692690bef8385fac981d855f47b657323fe4e",
+    "cpu_cpu-2.log": "1fa19e0593af54a208db6573863b3f210c2ea37f7b9711f86c821759f442c9bb",
+    "jfk-cpu/mel.f32": "179e2757da689a12be496abdb62fe07f1d8455b0e60398905e18485d01d4593a",
+    "jfk-cpu/encoder.f32": "c9c9eadc4cb481f6542b2b832e30737ee0f2fe39aa929a7a2d25b11fde37aaf4",
+    "jfk-cpu/logits.bin": "415dc85c3770b97a4d20d29dbc23f6a6aee1ed43ab632bce25ecee387d398a18",
+    "jfk-cpu/transcript.txt": "26bdbc43c1f6d8bbccbc1570582316cb428a9a64ade77ab4650361f7b7b0519d",
+    "jfk-cpu/run.log": "1e6ef64f7bdd9369c2905e2949354f95dcaff320c45dd4611d79cc15f3717049",
+    "jfk-ane/mel.f32": "179e2757da689a12be496abdb62fe07f1d8455b0e60398905e18485d01d4593a",
+    "jfk-ane/encoder.f32": "f42d97a1908c16c2d8ffbec9ef1c306514f6104c668459884a1537609f222770",
+    "jfk-ane/logits.bin": "8957da647c0942dfbfa40b7e1dcdbe129db4b7a4a00ed2b40f1e442c896c9f21",
+    "jfk-ane/transcript.txt": "26bdbc43c1f6d8bbccbc1570582316cb428a9a64ade77ab4650361f7b7b0519d",
+    "jfk-ane/run.log": "a67768f5670b7f59566f57e006eeee91d60c1b8fa0919f3573e0c0d208325c0c",
+    "jfk-first-5s-cpu/mel.f32": "7d4878cd9375e3848b62b4849e8c2ddda2257ba122bb2786eb14266ce2bebe8b",
+    "jfk-first-5s-cpu/encoder.f32": "1ebd9eaaa1278d5027b089f00ec1c3a57a02fd75914c31530b68dab0e643e569",
+    "jfk-first-5s-cpu/logits.bin": "2f71f3e1c28634b01ef1d5f5dd64a440b78824788ff05178d335f82a57a2ba81",
+    "jfk-first-5s-cpu/transcript.txt": "0716546790e08c1346d651a0e53b4619f6ba11ccbdc9896a68c8c25f15b9edc0",
+    "jfk-first-5s-cpu/run.log": "f502129f59a1f3ac2d0cfc120a79d7f8f919d9f82f94074c1e8ed4107c8a27c2",
+    "jfk-first-5s-ane/mel.f32": "7d4878cd9375e3848b62b4849e8c2ddda2257ba122bb2786eb14266ce2bebe8b",
+    "jfk-first-5s-ane/encoder.f32": "f493cffe9bc7ea84fab4acd4af41e1bca0538464ceb197d88b02226d90c1c652",
+    "jfk-first-5s-ane/logits.bin": "a20485ae31bfa018e3e931921a87dc1b45b302142102456b9fc6f7c5809de74d",
+    "jfk-first-5s-ane/transcript.txt": "0716546790e08c1346d651a0e53b4619f6ba11ccbdc9896a68c8c25f15b9edc0",
+    "jfk-first-5s-ane/run.log": "e050baa175efe911a6a5c84003ff47e8d2031904ccf938feddbaabd38b82280f",
+    "jfk-repeat-cpu/mel.f32": "f552eae2127ba9eb456e7e0399f6d08f435622195300a71c96c4a2b281dc8603",
+    "jfk-repeat-cpu/encoder.f32": "a82042792acd0d5a53226f11ae29e4f05f2a81db4cf3170c565030469897a28e",
+    "jfk-repeat-cpu/logits.bin": "515d058fe761675e7712b248b7765ad23e8a6691a827ab020e3f905409ccbc94",
+    "jfk-repeat-cpu/transcript.txt": "cb406265f1f90e8569a094f738a0c8dd91619355ed9a62b3b3a3d955a84d04f8",
+    "jfk-repeat-cpu/run.log": "ae8ae9ac487fc9b942f78e1ddf7b7757c09e24f156afb8fdb6166b5d8fac1563",
+    "jfk-repeat-ane/mel.f32": "f552eae2127ba9eb456e7e0399f6d08f435622195300a71c96c4a2b281dc8603",
+    "jfk-repeat-ane/encoder.f32": "8cb358af1d5793aecf38941137f450ccc6a19be932b74323cd97ba74dd158b07",
+    "jfk-repeat-ane/logits.bin": "afb3664c052e57ae4d54c8e62d71c4a807e4b6aa218d9a52cfdbb26df726e0e2",
+    "jfk-repeat-ane/transcript.txt": "cb406265f1f90e8569a094f738a0c8dd91619355ed9a62b3b3a3d955a84d04f8",
+    "jfk-repeat-ane/run.log": "e2ef29dd1f5c4427910b8f22b5f581889a2caf4a5fab6d18cd1ef517d1a24ee4"
+  },
+  "error": "numerical validation failed; warm timings are diagnostic and are not accepted"
+}

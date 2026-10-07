@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "utc": "2026-10-06T19:38:25.980857+00:00",
+  "kernel": "7.1.13+",
+  "task_count": 1783,
+  "first_descriptor_bytes": 504,
+  "payloads": {
+    "commands": {
+      "bytes": 1277952,
+      "sha256": "4d617ef0a7e9013c3a66a25e77403ba08fbac3453c7d14266ab415fcadd92734"
+    },
+    "constants": {
+      "bytes": 26112,
+      "sha256": "70d12f5f1d79ccf50e4c73d3ed1ecd0df36ed0241223026622e5d26f66094ed1"
+    },
+    "coefficients": {
+      "bytes": 15450112,
+      "sha256": "9c7c3a210bb565db38be08c463be16e3ab22a11fe5e0d933e9666f1d2c351bfb"
+    },
+    "source-weights": {
+      "bytes": 15269056,
+      "sha256": "a0962b2d434a6e45e369d79ed1021326a5c22a7dc6866f541c9dee976ef9ff45"
+    },
+    "positions": {
+      "bytes": 1152000,
+      "sha256": "37c1c23c805ce506ccd01bb1e1187b275ac2ab1b08304d4fa77a850e1efcd238"
+    },
+    "source-mil": {
+      "bytes": 308910,
+      "sha256": "1aa1835e8f4d004e30709e04cc37e7de0c195a6c2f959a23bc4cd496778437b4"
+    }
+  },
+  "reconstruction": "Byte exact versus committed macOS payload hashes",
+  "hardware_execution": "Not executed; device ACL required",
+  "device_accessible": false,
+  "captured_macos_fixture_arrays": "Not present on Asahi; independent HF references are prepared"
+}

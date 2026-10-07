@@ -1,0 +1,584 @@
+{
+  "status": "FAIL",
+  "utc": "2026-10-07T04:40:39.773423+00:00",
+  "kernel": "7.1.13+",
+  "model_sha256": "776f39cd70d01a7df3c6098f87f121b62d1fb634d1272b5f36bb6f369fc34372",
+  "hf_checkpoint_sha256": "db59695928ded6043adaef491a53ef4e12da9611184d77c53baa691a60b958ad",
+  "audio_sha256": "59dfb9a4acb36fe2a2affc14bacbee2920ff435cb13cc314a08c13f66ba7860e",
+  "whisper_cpp_revision": "60c0be6ac8fa71b1a2ae2dd938a31a34a508e774",
+  "cpu_affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "encoder_backend": "complete",
+  "scope": "Complete 1,783-task tiny.en encoder in one ANE submission; FP16 mel/encoder output, CPU cross-K/V and decoder with F16 weights and FP32 activations/KV. Captured macOS fixture arrays are separate validation data.",
+  "encoder_cpu_gate_nrmse": null,
+  "full_logit_gate_nrmse": 0.005,
+  "hf_encoder_gate_cosine": 0.999,
+  "warmups_per_context": 2,
+  "runs_per_context": 5,
+  "rounds": 2,
+  "method": "Persistent contexts, warmup excluded, reversed backend order in round two; four workers, greedy English, no timestamps/fallback, full 30-second encoder context. Decoder total includes prompt plus token evaluation; whole timer includes host work and sampling.",
+  "limitations": "Active desktop, clocks not fixed; native ggml CPU backend without BLAS. macOS uses different encoder implementation and Accelerate; this is not an isolated OS comparison.",
+  "correctness": [
+    {
+      "audio": "jfk",
+      "audio_seconds": 11.0,
+      "audio_sha256": "d7d4e74b8a333ed02186008bc109a1b1a19d16da668bd56e785d80d69a16a72f",
+      "cpu_transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+      "ane_transcript": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.",
+      "encoder_vs_cpu": {
+        "nrmse": 0.009358721017591554,
+        "cosine": 0.9999562065266563,
+        "max_abs": 0.32995402812957764
+      },
+      "encoder_vs_hf": {
+        "nrmse": 0.009334043927936967,
+        "cosine": 0.9999564370739429,
+        "max_abs": 0.3299309015274048
+      },
+      "cpu_encoder_vs_hf": {
+        "nrmse": 0.0002750074876913043,
+        "cosine": 0.9999999621946672,
+        "max_abs": 0.0048046112060546875
+      },
+      "decoder_calls": 25,
+      "all_histories_match": true,
+      "raw_argmax_matches": 25,
+      "maximum_logit_nrmse": 0.029717610851834594,
+      "logit_checks": [
+        {
+          "nrmse": 0.029717610851834594,
+          "cosine": 0.9999467106805081,
+          "max_abs": 0.21915769577026367,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0014918656683995664,
+          "cosine": 0.9999989192168462,
+          "max_abs": 0.05046844482421875,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.002131161918070333,
+          "cosine": 0.9999989912067497,
+          "max_abs": 0.05278301239013672,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.008631047071495385,
+          "cosine": 0.9999830513326585,
+          "max_abs": 0.10160255432128906,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0054901411447400295,
+          "cosine": 0.9999954881006942,
+          "max_abs": 0.06983757019042969,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.008305103983524386,
+          "cosine": 0.9999918754250784,
+          "max_abs": 0.07579898834228516,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.023172940589047238,
+          "cosine": 0.9999672059734668,
+          "max_abs": 0.19679641723632812,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0008841581222151419,
+          "cosine": 0.999999739155338,
+          "max_abs": 0.06988716125488281,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0024252677843558425,
+          "cosine": 0.9999996784690101,
+          "max_abs": 0.11622810363769531,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.02960955421503886,
+          "cosine": 0.9998126009615278,
+          "max_abs": 0.151153564453125,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.004056760400508871,
+          "cosine": 0.9999995526521408,
+          "max_abs": 0.1638622283935547,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.011165885337848194,
+          "cosine": 0.9999969608027302,
+          "max_abs": 0.211700439453125,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0026160844700636463,
+          "cosine": 0.9999998624965487,
+          "max_abs": 0.09204483032226562,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0028112212218337953,
+          "cosine": 0.9999995936663802,
+          "max_abs": 0.09500598907470703,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.007858134712942211,
+          "cosine": 0.9999981480151402,
+          "max_abs": 0.12168312072753906,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.007569758758642846,
+          "cosine": 0.9999970969176493,
+          "max_abs": 0.09649372100830078,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.002151771850181278,
+          "cosine": 0.9999998083172473,
+          "max_abs": 0.08537483215332031,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0009700925651938856,
+          "cosine": 0.9999998992992677,
+          "max_abs": 0.07264518737792969,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.002428273145321787,
+          "cosine": 0.9999998147831708,
+          "max_abs": 0.07999038696289062,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0026097237087666435,
+          "cosine": 0.9999996684150181,
+          "max_abs": 0.07465362548828125,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.000999311769274971,
+          "cosine": 0.9999999091971281,
+          "max_abs": 0.06951904296875,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0009575100309928719,
+          "cosine": 0.9999998755451472,
+          "max_abs": 0.07825469970703125,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0045733473411454315,
+          "cosine": 0.9999985289340317,
+          "max_abs": 0.08332443237304688,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0018246962872046125,
+          "cosine": 0.9999995488039525,
+          "max_abs": 0.11269760131835938,
+          "argmax_match": true
+        },
+        {
+          "nrmse": 0.0017982793496184736,
+          "cosine": 0.9999988424011642,
+          "max_abs": 0.0923929214477539,
+          "argmax_match": true
+        }
+      ],
+      "maximum_cpu_logit_nrmse_vs_hf": 0.000579908445093972,
+      "maximum_ane_logit_nrmse_vs_hf": 0.029345578269130163,
+      "cpu_raw_argmax_matches_hf": 25,
+      "ane_raw_argmax_matches_hf": 25,
+      "hf_logit_checks": [
+        {
+          "cpu": {
+            "nrmse": 0.00036608068879730323,
+            "cosine": 0.999999989437224,
+            "max_abs": 0.003258228302001953
+          },
+          "ane": {
+            "nrmse": 0.029345578269130163,
+            "cosine": 0.9999480952861771,
+            "max_abs": 0.2162914276123047
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00017067769704572455,
+            "cosine": 0.9999999980409428,
+            "max_abs": 0.0029211044311523438
+          },
+          "ane": {
+            "nrmse": 0.0015338007925352892,
+            "cosine": 0.9999989085627708,
+            "max_abs": 0.051404476165771484
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 5.613236011036316e-05,
+            "cosine": 0.9999999991129759,
+            "max_abs": 0.0015125274658203125
+          },
+          "ane": {
+            "nrmse": 0.0021623580626977225,
+            "cosine": 0.9999989839833029,
+            "max_abs": 0.053498268127441406
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.0001295541209345771,
+            "cosine": 0.9999999916285918,
+            "max_abs": 0.0024275779724121094
+          },
+          "ane": {
+            "nrmse": 0.008643086680690951,
+            "cosine": 0.9999829877780905,
+            "max_abs": 0.10135221481323242
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00016551161372515476,
+            "cosine": 0.9999999956110235,
+            "max_abs": 0.0024595260620117188
+          },
+          "ane": {
+            "nrmse": 0.005627110318964963,
+            "cosine": 0.9999953665697121,
+            "max_abs": 0.07013201713562012
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00019231296420657126,
+            "cosine": 0.9999999954846316,
+            "max_abs": 0.0016222000122070312
+          },
+          "ane": {
+            "nrmse": 0.008130077568284318,
+            "cosine": 0.9999921240880246,
+            "max_abs": 0.07501792907714844
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.698181812749746e-05,
+            "cosine": 0.999999998163484,
+            "max_abs": 0.001773834228515625
+          },
+          "ane": {
+            "nrmse": 0.02312311028807914,
+            "cosine": 0.9999673054832169,
+            "max_abs": 0.19679737091064453
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00011403594991479917,
+            "cosine": 0.9999999998256476,
+            "max_abs": 0.0024471282958984375
+          },
+          "ane": {
+            "nrmse": 0.0008225666723645112,
+            "cosine": 0.9999997406990261,
+            "max_abs": 0.06792640686035156
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.1798983547736253e-05,
+            "cosine": 0.9999999998823524,
+            "max_abs": 0.0013523101806640625
+          },
+          "ane": {
+            "nrmse": 0.0024095657562231048,
+            "cosine": 0.9999996811822848,
+            "max_abs": 0.11518096923828125
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.000579908445093972,
+            "cosine": 0.9999999260739375,
+            "max_abs": 0.0032345056533813477
+          },
+          "ane": {
+            "nrmse": 0.029056387930249443,
+            "cosine": 0.9998195669402391,
+            "max_abs": 0.1486349105834961
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 3.503096777836269e-05,
+            "cosine": 0.9999999999337656,
+            "max_abs": 0.0015010833740234375
+          },
+          "ane": {
+            "nrmse": 0.0040235280030900674,
+            "cosine": 0.9999995574696964,
+            "max_abs": 0.16245269775390625
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.14721087906878e-05,
+            "cosine": 0.9999999997009079,
+            "max_abs": 0.0018062591552734375
+          },
+          "ane": {
+            "nrmse": 0.011098126859042278,
+            "cosine": 0.9999969942675785,
+            "max_abs": 0.20989418029785156
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.90244404559898e-06,
+            "cosine": 0.9999999999695774,
+            "max_abs": 0.0007839202880859375
+          },
+          "ane": {
+            "nrmse": 0.0026171328359715696,
+            "cosine": 0.9999998630033089,
+            "max_abs": 0.09202003479003906
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 9.145127058730331e-05,
+            "cosine": 0.9999999998309027,
+            "max_abs": 0.0020198822021484375
+          },
+          "ane": {
+            "nrmse": 0.0028966543297089553,
+            "cosine": 0.9999995930545902,
+            "max_abs": 0.09578227996826172
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00011761155323507876,
+            "cosine": 0.9999999995005939,
+            "max_abs": 0.0020503997802734375
+          },
+          "ane": {
+            "nrmse": 0.007973199021395908,
+            "cosine": 0.9999981136584608,
+            "max_abs": 0.12258625030517578
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00012002286854526241,
+            "cosine": 0.9999999990276942,
+            "max_abs": 0.001789093017578125
+          },
+          "ane": {
+            "nrmse": 0.007685736155583061,
+            "cosine": 0.9999970258937035,
+            "max_abs": 0.09713172912597656
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.0259099680905047e-05,
+            "cosine": 0.9999999999042618,
+            "max_abs": 0.00153350830078125
+          },
+          "ane": {
+            "nrmse": 0.0021382524425323855,
+            "cosine": 0.999999806873117,
+            "max_abs": 0.08533859252929688
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.111376894618032e-05,
+            "cosine": 0.9999999999290389,
+            "max_abs": 0.0022735595703125
+          },
+          "ane": {
+            "nrmse": 0.0009080162865090714,
+            "cosine": 0.9999998997051432,
+            "max_abs": 0.0731353759765625
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 4.132136925381991e-05,
+            "cosine": 0.9999999999383812,
+            "max_abs": 0.0014858245849609375
+          },
+          "ane": {
+            "nrmse": 0.0023887534159677632,
+            "cosine": 0.9999998169719794,
+            "max_abs": 0.07894706726074219
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 5.809093565312478e-05,
+            "cosine": 0.9999999998720913,
+            "max_abs": 0.0015077590942382812
+          },
+          "ane": {
+            "nrmse": 0.002555067008967935,
+            "cosine": 0.9999996723095802,
+            "max_abs": 0.07371711730957031
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 1.184002912369615e-05,
+            "cosine": 0.999999999969541,
+            "max_abs": 0.0008907318115234375
+          },
+          "ane": {
+            "nrmse": 0.0009902339286806047,
+            "cosine": 0.9999999102113027,
+            "max_abs": 0.06870269775390625
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 2.651432316005587e-05,
+            "cosine": 0.9999999999026544,
+            "max_abs": 0.001312255859375
+          },
+          "ane": {
+            "nrmse": 0.0009357511336481244,
+            "cosine": 0.9999998779877121,
+            "max_abs": 0.07746315002441406
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.62906047848776e-05,
+            "cosine": 0.9999999993064552,
+            "max_abs": 0.0015993118286132812
+          },
+          "ane": {
+            "nrmse": 0.004504321873785341,
+            "cosine": 0.9999985634964714,
+            "max_abs": 0.08235359191894531
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 0.00014159352162030706,
+            "cosine": 0.9999999996946844,
+            "max_abs": 0.00336456298828125
+          },
+          "ane": {
+            "nrmse": 0.0017027434103763037,
+            "cosine": 0.9999995560883583,
+            "max_abs": 0.11110496520996094
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        },
+        {
+          "cpu": {
+            "nrmse": 7.307624587486762e-05,
+            "cosine": 0.9999999991131742,
+            "max_abs": 0.0025663375854492188
+          },
+          "ane": {
+            "nrmse": 0.0017578424329339,
+            "cosine": 0.9999988587785567,
+            "max_abs": 0.09170818328857422
+          },
+          "cpu_argmax_match": true,
+          "ane_argmax_match": true
+        }
+      ]
+    }
+  ],
+  "backends": {
+    "cpu_cpu": {
+      "runs": [],
+      "warmups": []
+    },
+    "ane_complete_cpu": {
+      "runs": [],
+      "warmups": []
+    }
+  },
+  "diagnostic_timings_requested": false,
+  "numerical_failures": [
+    "full decoder logit gate failed: jfk",
+    "independent HF full decoder logit gate failed: jfk"
+  ],
+  "timings_accepted": false,
+  "payload_sha256": {
+    "commands": "4d617ef0a7e9013c3a66a25e77403ba08fbac3453c7d14266ab415fcadd92734",
+    "coefficients": "9c7c3a210bb565db38be08c463be16e3ab22a11fe5e0d933e9666f1d2c351bfb",
+    "constants": "70d12f5f1d79ccf50e4c73d3ed1ecd0df36ed0241223026622e5d26f66094ed1",
+    "positions": "37c1c23c805ce506ccd01bb1e1187b275ac2ab1b08304d4fa77a850e1efcd238"
+  },
+  "error": "full decoder logit gate failed: jfk"
+}

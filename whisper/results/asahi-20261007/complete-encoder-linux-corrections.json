@@ -1,0 +1,281 @@
+{
+  "scope": "Experimental host corrections and function-only GELU table fits; these are not accepted runtime paths",
+  "full_logit_gate_nrmse": 0.005,
+  "decoder_probe_scope": "Selected JFK prefixes evaluated in independent HF with corrected features versus recorded native CPU logits; not a full candidate validation",
+  "experiments": [
+    {
+      "experiment": "split-gelu-v1",
+      "records": [
+        {
+          "kind": "original",
+          "clip": "jfk",
+          "nrmse": 0.009357660214973664,
+          "cosine": 0.999956216242437,
+          "max_abs": 0.3297310769557953,
+          "original_bitwise_equal": true,
+          "wall_ms": 26.996181997674285
+        },
+        {
+          "kind": "original",
+          "clip": "jfk-first-5s",
+          "nrmse": 0.013027640931134682,
+          "cosine": 0.9999152567116443,
+          "max_abs": 3.519852042198181,
+          "original_bitwise_equal": true,
+          "wall_ms": 26.884475999395363
+        },
+        {
+          "kind": "original",
+          "clip": "jfk-repeat",
+          "nrmse": 0.024665071922364057,
+          "cosine": 0.9996960042541755,
+          "max_abs": 9.740391731262207,
+          "original_bitwise_equal": true,
+          "wall_ms": 28.08428299977095
+        },
+        {
+          "kind": "exact",
+          "clip": "jfk",
+          "nrmse": 0.005514933900214305,
+          "cosine": 0.9999847931055418,
+          "max_abs": 0.1825142800807953,
+          "original_bitwise_equal": false,
+          "wall_ms": 806.0057330003474
+        },
+        {
+          "kind": "exact",
+          "clip": "jfk-first-5s",
+          "nrmse": 0.008483273746546368,
+          "cosine": 0.999964025946914,
+          "max_abs": 3.394852042198181,
+          "original_bitwise_equal": false,
+          "wall_ms": 821.2590980001551
+        },
+        {
+          "kind": "exact",
+          "clip": "jfk-repeat",
+          "nrmse": 0.007652681178103125,
+          "cosine": 0.9999707178403504,
+          "max_abs": 1.2447247505187988,
+          "original_bitwise_equal": false,
+          "wall_ms": 803.817366999283
+        }
+      ]
+    },
+    {
+      "experiment": "split-gelu-v2",
+      "records": [
+        {
+          "kind": "original",
+          "clip": "jfk",
+          "nrmse": 0.009357660214973664,
+          "cosine": 0.999956216242437,
+          "max_abs": 0.3297310769557953,
+          "original_bitwise_equal": true,
+          "wall_ms": 25.753877001989167
+        },
+        {
+          "kind": "original",
+          "clip": "jfk-first-5s",
+          "nrmse": 0.013027640931134682,
+          "cosine": 0.9999152567116443,
+          "max_abs": 3.519852042198181,
+          "original_bitwise_equal": true,
+          "wall_ms": 26.25399099997594
+        },
+        {
+          "kind": "original",
+          "clip": "jfk-repeat",
+          "nrmse": 0.024665071922364057,
+          "cosine": 0.9996960042541755,
+          "max_abs": 9.740391731262207,
+          "original_bitwise_equal": true,
+          "wall_ms": 25.734293998539215
+        },
+        {
+          "kind": "exact",
+          "clip": "jfk",
+          "nrmse": 0.00361974883951127,
+          "cosine": 0.9999934517757215,
+          "max_abs": 0.06205177307128906,
+          "original_bitwise_equal": false,
+          "wall_ms": 170.6313169997884
+        },
+        {
+          "kind": "exact",
+          "clip": "jfk-first-5s",
+          "nrmse": 0.006705642396703466,
+          "cosine": 0.9999775176771616,
+          "max_abs": 3.4372763633728027,
+          "original_bitwise_equal": false,
+          "wall_ms": 170.73564899692428
+        },
+        {
+          "kind": "exact",
+          "clip": "jfk-repeat",
+          "nrmse": 0.004477982923278323,
+          "cosine": 0.999989973925116,
+          "max_abs": 1.3384747505187988,
+          "original_bitwise_equal": false,
+          "wall_ms": 173.42046299745562
+        }
+      ]
+    },
+    {
+      "experiment": "split-norm-v3",
+      "records": [
+        {
+          "clip": "jfk",
+          "nrmse": 0.0032641722139122448,
+          "cosine": 0.9999946877221674,
+          "max_abs": 0.06346461176872253,
+          "wall_ms": 234.44003999611596
+        },
+        {
+          "clip": "jfk-first-5s",
+          "nrmse": 0.006799209133198553,
+          "cosine": 0.9999768911751694,
+          "max_abs": 3.6793036460876465,
+          "wall_ms": 229.6413429940003
+        },
+        {
+          "clip": "jfk-repeat",
+          "nrmse": 0.0024166484623979988,
+          "cosine": 0.9999970830083307,
+          "max_abs": 0.19113528728485107,
+          "wall_ms": 232.7325260048383
+        }
+      ],
+      "decoder_probes": [
+        {
+          "step": 0,
+          "nrmse": 0.008258290368364915,
+          "cosine": 0.9999954510190462,
+          "max_abs": 0.0649406909942627
+        },
+        {
+          "step": 6,
+          "nrmse": 0.005652249293274413,
+          "cosine": 0.9999977426475419,
+          "max_abs": 0.05469942092895508
+        },
+        {
+          "step": 9,
+          "nrmse": 0.008782514630161267,
+          "cosine": 0.9999840240456734,
+          "max_abs": 0.04865121841430664
+        }
+      ]
+    },
+    {
+      "experiment": "lut-v1",
+      "records": [
+        {
+          "variant": "uniform",
+          "clip": "jfk",
+          "nrmse": 0.007933880893828966,
+          "cosine": 0.9999686155035454,
+          "max_abs": 0.10644936561584473
+        },
+        {
+          "variant": "uniform",
+          "clip": "jfk-first-5s",
+          "nrmse": 0.010724560992186966,
+          "cosine": 0.999942681521544,
+          "max_abs": 3.453445792198181
+        },
+        {
+          "variant": "uniform",
+          "clip": "jfk-repeat",
+          "nrmse": 0.011807405667101544,
+          "cosine": 0.9999302940824999,
+          "max_abs": 3.151524543762207
+        },
+        {
+          "variant": "gaussian-0.5",
+          "clip": "jfk",
+          "nrmse": 0.007681320867154062,
+          "cosine": 0.999970567891113,
+          "max_abs": 0.1688424050807953
+        },
+        {
+          "variant": "gaussian-0.5",
+          "clip": "jfk-first-5s",
+          "nrmse": 0.009745197941991818,
+          "cosine": 0.9999526220863157,
+          "max_abs": 3.445633292198181
+        },
+        {
+          "variant": "gaussian-0.5",
+          "clip": "jfk-repeat",
+          "nrmse": 0.01245033434127646,
+          "cosine": 0.9999224969453503,
+          "max_abs": 3.022853374481201
+        },
+        {
+          "variant": "gaussian-1",
+          "clip": "jfk",
+          "nrmse": 0.007421114085536963,
+          "cosine": 0.9999725124076363,
+          "max_abs": 0.1939888894557953
+        },
+        {
+          "variant": "gaussian-1",
+          "clip": "jfk-first-5s",
+          "nrmse": 0.010330994735764258,
+          "cosine": 0.999946747382572,
+          "max_abs": 3.453445792198181
+        },
+        {
+          "variant": "gaussian-1",
+          "clip": "jfk-repeat",
+          "nrmse": 0.014515273975373107,
+          "cosine": 0.9998946683444058,
+          "max_abs": 4.996486186981201
+        },
+        {
+          "variant": "gaussian-2",
+          "clip": "jfk",
+          "nrmse": 0.007722395041761475,
+          "cosine": 0.9999702641940855,
+          "max_abs": 0.1842232644557953
+        },
+        {
+          "variant": "gaussian-2",
+          "clip": "jfk-first-5s",
+          "nrmse": 0.010608819278417756,
+          "cosine": 0.9999438992130686,
+          "max_abs": 3.457352042198181
+        },
+        {
+          "variant": "gaussian-2",
+          "clip": "jfk-repeat",
+          "nrmse": 0.014429811696357313,
+          "cosine": 0.9998959040844851,
+          "max_abs": 3.737697124481201
+        },
+        {
+          "variant": "samples",
+          "clip": "jfk",
+          "nrmse": 0.12333286692377562,
+          "cosine": 0.9926467691986165,
+          "max_abs": 14.106880187988281
+        },
+        {
+          "variant": "samples",
+          "clip": "jfk-first-5s",
+          "nrmse": 0.15439520177813873,
+          "cosine": 0.9886010150414576,
+          "max_abs": 13.783467769622803
+        },
+        {
+          "variant": "samples",
+          "clip": "jfk-repeat",
+          "nrmse": 0.06733448177345486,
+          "cosine": 0.9977461142973838,
+          "max_abs": 7.126133918762207
+        }
+      ]
+    }
+  ]
+}
