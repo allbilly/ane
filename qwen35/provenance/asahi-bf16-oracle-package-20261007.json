@@ -1,0 +1,31 @@
+{
+  "status": "same_host_pass",
+  "host": "Linux-7.1.13+-aarch64-with-glibc2.43",
+  "model_revision": "c12202e4c764e559960827761566aaa1fd15a87a",
+  "model_sha256": "fa595349afb112763731f5d548a7af4baff7b6088c99f1f2cada29c89442870c",
+  "uzu_revision": "4d880766f5a4137b63d56c3924e7a2e403b0ccc6",
+  "oracle_sha256": "605a78d9d6d0ac125c5f98edfd193548ba1a0e775d425b8a1bddb55382b53c83",
+  "prefixes": 23,
+  "layers": 24,
+  "vocabulary": 248320,
+  "same_host_bitwise_equal": true,
+  "files": {
+    "uzu-asahi-all.npz": {
+      "bytes": 10719586,
+      "sha256": "a2726e44c920c6c55ffe4ed0d83947e2b45eab79956cc54ffc48fb0397210c7a"
+    },
+    "native-asahi-all.npz": {
+      "bytes": 10719586,
+      "sha256": "a2726e44c920c6c55ffe4ed0d83947e2b45eab79956cc54ffc48fb0397210c7a"
+    },
+    "report.json": {
+      "bytes": 80444,
+      "sha256": "a4f1d1a84fd022f8708bea7be8d768a694d63ccd7ea228166c93b54bb84dfd31"
+    }
+  },
+  "capture_directory": "qwen35/local-results/asahi-todo-20261007/vendor-all-prefix",
+  "macos_model_identity_matches": true,
+  "macos_archive_present": false,
+  "cross_host_comparison": "Pending macOS capture arrays; local Asahi captures are now ready",
+  "command": "qwen35/.venv/bin/python -m qwen35.tools.compare_prefix_captures uzu-macos-all.npz qwen35/local-results/asahi-todo-20261007/vendor-all-prefix/uzu-asahi-all.npz --output qwen35/local-results/asahi-todo-20261007/cross-host.json"
+}
