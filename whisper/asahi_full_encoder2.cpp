@@ -21,7 +21,7 @@
 #include <unistd.h>
 #define DRM_COMMAND_BASE 0x40
 #define DRM_IOWR(nr, type) _IOWR('d', nr, type)
-#include "../kmod/uapi/drm/ane_accel.h"
+#include "../../ane_driver/uapi/drm/ane_accel.h"
 static_assert(sizeof(drm_ane_bo_init) == 24 && sizeof(drm_ane_submit) == 152, "ANE driver ABI");
 
 static void check(bool ok, const char * message) {

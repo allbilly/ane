@@ -13,7 +13,7 @@ the vocabulary projection, cross entropy and fp32 Adam run on CPU.
 
 ## Run
 
-Install and load [the runtime overlay and KMD](../../kmod/README.md), then
+Install and load [the runtime overlay and KMD](https://github.com/allbilly/ane_drvier#readme), then
 prepare the existing inference Python environment and cached GPT-2 weights:
 
 ```bash
@@ -74,7 +74,7 @@ measures memorization of this batch. It does not establish improved language
 model generalization. The kernel logs contained no new faults or unhandled
 interrupts during inference or training.
 
-Local validation files are under `kmod/test-output/gpt2-training/`, with
+Local validation files are under `~/ane_driver/previous-7.1.13+/test-output/gpt2-training/`, with
 fixture logs, inference results and the checkpoint reload check beside it.
 `gpt2-checkpoint-cpu.json` records a separate NumPy fp32 forward pass with
 fp16-rounded checkpoint parameters and no ANE calls.

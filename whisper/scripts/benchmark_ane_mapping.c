@@ -13,7 +13,7 @@
 #include <unistd.h>
 #define DRM_COMMAND_BASE 0x40
 #define DRM_IOWR(nr, type) _IOWR('d', nr, type)
-#include "../../kmod/uapi/drm/ane_accel.h"
+#include "../../../ane_driver/uapi/drm/ane_accel.h"
 
 static uint64_t now_ns(void) {
     struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t);

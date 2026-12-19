@@ -23,7 +23,7 @@
 #include "linear_template.h"
 
 enum { BATCH = 32, TD_SIZE = 504, CMD_SIZE = 2304 };
-// MIT-compatible UAPI: ~/ane/kmod/uapi/drm/ane_accel.h (Eileen Yoon).
+// MIT-compatible UAPI: ~/ane_driver/uapi/drm/ane_accel.h (Eileen Yoon).
 struct bo_init { uint32_t handle, pad; uint64_t size, offset; };
 struct bo_free { uint32_t handle, pad; };
 struct submit {
@@ -142,7 +142,7 @@ AneDevice *ane_device_open(void) {
     d->fd = open_ane();
     d->read_threads = 1;
     if (d->fd < 0) {
-        fprintf(stderr, "ANE: no accessible ane driver device; see ~/ane/kmod/README.md.\n");
+        fprintf(stderr, "ANE: no accessible ane driver device; see ~/ane_driver/README.md.\n");
         free(d); return NULL;
     }
     if (!buffer_alloc(d, &d->input, 768 * BATCH * sizeof(__fp16)) ||

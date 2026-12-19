@@ -183,10 +183,11 @@ TODO
 
 # For normal user
 
-For **base M1 (T8103)**, [the runtime overlay and loadable KMD](kmod/README.md)
+For **base M1 (T8103)**, [the runtime overlay and loadable KMD](https://github.com/allbilly/ane_drvier#readme)
 can supply the missing ANE device tree nodes without rebuilding the kernel or
-changing boot files. Build with `make -C kmod`, install with
-`sudo make -C kmod install`, then load with `sudo modprobe ane`.
+changing boot files. Clone `https://github.com/allbilly/ane_drvier.git` into
+`~/ane_driver` alongside `~/ane`. Build with `make -C ~/ane_driver`, install with
+`sudo make -C ~/ane_driver install`, then load with `sudo modprobe ane`.
 Revalidated on a base M1 MacBook Air after upgrading to Fedora Asahi Remix 44
 and booting `7.1.13+`: all ten operation checks, runtime autosuspend, driver
 unload/reload, and kernel fault checks passed with the runtime overlay. GPT-2
@@ -206,7 +207,7 @@ above for the new overlay work.
 ## 1. Install Asahi Linux, build with dts and install kmd for ANE
 
 The kernel build below describes the earlier setup and the optional Type-C
-display work. Base M1 users can use [kmod](kmod/README.md) for ANE without this
+display work. Base M1 users can use [kmod](https://github.com/allbilly/ane_drvier#readme) for ANE without this
 kernel rebuild.
 
 On MacOS, run
@@ -380,20 +381,14 @@ so installation replaces the existing entry for that release.
 Reboot into the updated kernel, then run `sudo modprobe asahi` and check
 `ls -l /dev/dri/renderD*`. The running Rust-disabled kernel cannot load the
 new Rust driver by itself. Rebuild and reinstall the [ANE runtime overlay
-and KMD](kmod/README.md) against the updated kernel before loading ANE.
+and KMD](https://github.com/allbilly/ane_drvier#readme) against the updated kernel before loading ANE.
 Do not run `make clean` or `make mrproper` for this incremental path.
 
 [Kernel Rust toolchain requirements](https://docs.kernel.org/rust/quick-start.html)
 describe GCC configuration limits; a complete LLVM build remains the best
 supported alternative if the GCC build encounters a toolchain limitation.
 
-Install KMD of ANE, 
-```bash
-git clone https://github.com/eiln/ane && cd ane
-sudo make
-cd ane && sh run.sh install
-```
-if make failed, git clone my fork and retry https://github.com/allbilly/libane
+Use the [standalone M1 driver](https://github.com/allbilly/ane_drvier#readme) for the runtime overlay.
 
 Note: After dnf update / kernel update, the boot.bin is replaced and external monitor and ANE device tree was no longer supported.
 run theses install command again

@@ -87,10 +87,16 @@ def run(args):
         report["host_state_before"] = host_state()
         report["unavailable_counters"] = ["ANE clock", "ANE hardware execution duration", "package energy"]
         if Path("/sys/module/ane/parameters/profile_submit").exists():
+            driver = Path(os.environ.get("ANE_DRIVER_DIR", ROOT.parent / "ane_driver"))
+            module = driver / "ane.ko"
+            loaded_id = Path("/sys/module/ane/notes/.note.gnu.build-id").read_bytes()[16:].hex()
+            notes = subprocess.check_output(["readelf", "-n", module], text=True)
+            require(f"Build ID: {loaded_id}" in notes,
+                    "Set ANE_DRIVER_DIR to the build directory of the loaded profiling driver")
             report["driver_profiling"] = dict(
                 enabled=Path("/sys/module/ane/parameters/profile_submit").read_text().strip() == "Y",
-                module_file_sha256=digest(ROOT / "kmod/ane.ko") if (ROOT / "kmod/ane.ko").is_file() else None,
-                profiling_source_sha256=digest(ROOT / "kmod/ane_tm.c"),
+                loaded_build_id=loaded_id, module_file_sha256=digest(module),
+                profiling_source_sha256=digest(driver / "ane_tm.c"),
                 scope="Driver wall times sampled after submission, outside encoder timers; wait includes completion polling.",
                 native_last_submissions=[])
         require(args.checkpoint.is_file(), "missing multilingual checkpoint: " + str(args.checkpoint))

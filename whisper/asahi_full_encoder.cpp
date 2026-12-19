@@ -1,5 +1,5 @@
 // Native full-encoder replay of checkpoint-regenerated PR 3905 payloads.
-// UAPI matches kmod/uapi/drm/ane_accel.h; no Apple runtime or Python at inference.
+// UAPI matches ../ane_driver/uapi/drm/ane_accel.h; no Apple runtime or Python at inference.
 #include "asahi_full_encoder.h"
 #include "aneforge/whisper-aneforge.h"
 #include <algorithm>
