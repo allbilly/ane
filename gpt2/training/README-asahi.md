@@ -13,7 +13,7 @@ the vocabulary projection, cross entropy and fp32 Adam run on CPU.
 
 ## Run
 
-Install and load [the runtime overlay and KMD](https://github.com/allbilly/ane_drvier#readme), then
+Install and load [the runtime overlay and KMD](https://github.com/allbilly/ane_driver#readme), then
 prepare the existing inference Python environment and cached GPT-2 weights:
 
 ```bash

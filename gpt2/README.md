@@ -85,7 +85,7 @@ cache uses about 149 MiB for decode, or 204 MiB for all kernels. This storage is
 created on the target machine; it is excluded from the portable directory.
 
 If the stock Asahi installation lacks ANE device tree nodes, use the
-[runtime overlay and loadable KMD](https://github.com/allbilly/ane_drvier#readme). On base M1 it supplies
+[runtime overlay and loadable KMD](https://github.com/allbilly/ane_driver#readme). On base M1 it supplies
 the missing nodes without rebuilding the kernel or changing boot files.
 Build against development files matching the running kernel, install the
 modules, and load them with `sudo modprobe ane`.
