@@ -403,6 +403,7 @@ supported alternative if the GCC build encounters a toolchain limitation.
 Use the [standalone M1 driver](https://github.com/allbilly/ane_driver#readme) for the runtime overlay.
 
 Note: After dnf update / kernel update, the boot.bin is replaced and external monitor and ANE device tree was no longer supported.
+A dnf upgrade can also make the custom kernel entry itself unbootable: Fedora's kernel-install hooks regenerate the m1n1 boot.bin and repoint /boot/dtb at the newest Fedora DTBs. The Fedora Asahi kernel stays bootable, so select it from the boot menu; the custom kernel then has to be reinstalled (or the previous boot.bin restored). Check `readlink /boot/dtb` and the boot menu after every upgrade.
 run theses install command again
 ```
 sudo make LLVM=1 modules_install
