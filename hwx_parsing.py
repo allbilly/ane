@@ -746,6 +746,13 @@ def report_hwx_state_json(reg_values, reg_valid, subtype):
     return {"arch": arch, "subtype": subtype, "registers": regs}
 
 def parse_hwx(data, subtype=7, dump_json=False):
+    if subtype == 3:
+        import h12
+        tasks = h12.decode(data)
+        if h12.encode(tasks) != data:
+            raise ValueError("H12 reassembly mismatch")
+        print(json.dumps({"tasks": tasks}, indent=2))
+        return
     arch_name = get_arch_name(subtype)
     is_version = get_instruction_set_version(subtype)
     if not dump_json:
@@ -971,6 +978,11 @@ def load_hwx_data(path, subtype=4):
     if not data:
         return None, subtype
 
+    if data[:12] == struct.pack("<3I", HWX_MAGIC, 128, 3):
+        import h12
+        return h12.text(data), 3
+    if subtype == 3:
+        return data, subtype
     ane_data = parse_macho(data)
     if not ane_data:
         magic = struct.unpack_from("<I", data, 0)[0]
