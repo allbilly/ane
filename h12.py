@@ -27,9 +27,14 @@ def projection_info(tasks):
             control, offset, length = regs[0x18800 + lane*128]
             if control & 1:
                 ranges.append((offset, length))
-        tiles.append(dict(task=index, kind="fixed" if fixed else "dynamic",
-                          width=width, inputs=common[2], outputs=common[3],
-                          kernel_ranges=ranges))
+        tile = dict(task=index, kind="fixed" if fixed else "dynamic",
+                    width=width, inputs=common[2], outputs=common[3],
+                    kernel_ranges=ranges)
+        if not fixed and len(task["header"]) == 8:
+            tile.update(activation_task=task["header"][7],
+                        rhs_offset=regs[0xc800][1], output_offset=regs[0x10800][1],
+                        active_lanes=len(ranges))
+        tiles.append(tile)
     if not tiles:
         raise ValueError("no projection")
     fixed = tiles[0]["kind"] == "fixed"
