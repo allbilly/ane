@@ -751,7 +751,12 @@ def parse_hwx(data, subtype=7, dump_json=False):
         tasks = h12.decode(data)
         if h12.encode(tasks) != data:
             raise ValueError("H12 reassembly mismatch")
-        print(json.dumps({"tasks": tasks}, indent=2))
+        report = {"tasks": tasks}
+        try:
+            report["projection"] = h12.projection_info(tasks)
+        except (KeyError, ValueError):
+            pass  # retain raw writes for unfamiliar programs
+        print(json.dumps(report, indent=2))
         return
     arch_name = get_arch_name(subtype)
     is_version = get_instruction_set_version(subtype)

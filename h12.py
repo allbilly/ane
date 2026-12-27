@@ -2,6 +2,45 @@
 import struct
 
 
+def projection_info(tasks):
+    """Interpret only empirically identified FP16 projection fields."""
+    tiles = []
+    for index, task in enumerate(tasks):
+        regs = dict(task["writes"])
+        common = regs.get(0, ())
+        if len(common) != 11 or common[1] != 0x22:
+            raise ValueError("unsupported common registers")
+        mode = common[5]
+        if mode == 0x50050041:
+            continue  # layout transfer
+        if mode not in (0x50054041, 0x50053041):
+            raise ValueError("unknown projection mode")
+        source = regs[0x18800][0]
+        if source not in (0x2001, 0xc001):
+            raise ValueError("unknown kernel source")
+        fixed = source == 0x2001
+        width, height = common[0] & 65535, common[0] >> 16
+        if height != 1 or common[4] != common[0]:
+            raise ValueError("unexpected projection geometry")
+        ranges = []
+        for lane in range(8):
+            control, offset, length = regs[0x18800 + lane*128]
+            if control & 1:
+                ranges.append((offset, length))
+        tiles.append(dict(task=index, kind="fixed" if fixed else "dynamic",
+                          width=width, inputs=common[2], outputs=common[3],
+                          kernel_ranges=ranges))
+    if not tiles:
+        raise ValueError("no projection")
+    fixed = tiles[0]["kind"] == "fixed"
+    width = tiles[0]["width"]
+    k = tiles[0]["inputs"]
+    if any((t["width"], t["inputs"], t["kind"]) != (width, k, tiles[0]["kind"]) for t in tiles):
+        raise ValueError("mixed projections")
+    channels = sum(t["outputs"] for t in tiles)
+    return dict(m=width if fixed else channels, n=channels if fixed else width, k=k, tiles=tiles)
+
+
 def projection576(rows):
     """Offline FP16 576x576 fixed projection, task section only.
 

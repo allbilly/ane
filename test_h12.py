@@ -8,6 +8,8 @@ class H12(unittest.TestCase):
     def test_projection(self):
         for rows in (64, 96, 128, 160, 256):
             tasks = h12.decode(h12.projection576(rows))
+            info = h12.projection_info(tasks)
+            self.assertEqual((info["m"], info["n"], info["k"]), (rows, 576, 576))
             self.assertEqual(len(tasks), 3)
             self.assertEqual(dict(tasks[0]["writes"])[0x4800][3], min(rows*2, 256))
             end = 0
