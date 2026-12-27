@@ -84,15 +84,20 @@ def dynamic(m, n, k):
     for start in reversed(range(0, m, 64)):
         if copy_out:
             modes = (0x172, 0x17a) if start else (0x152, 0x16a)
-            mask = 0xff8bbb
+            mask = 0x8bbb
         elif wide:
             modes = (0x172, 0x14a if start else 0x17a)
-            mask = 0xff8dbb if start else 0xff0dbb
+            mask = 0x8dbb if start else 0x0dbb
         else:
             modes = (0x152, 0x15a) if small else (0x172, 0x17a)
-            mask = 0xf0dbb
-        stage(n, 1, k, min(m, 64), 0x4180000 if wide else 0x4100000,
-              (0x1eee001 if start else 0xcec001 if wide else 0x1cec001, src, 2*n, 2*n),
+            mask = 0x0dbb
+        lanes = min(m, 64)//8
+        mask |= ((1 << lanes)-1) << 16
+        read = 0xcec001 | (0x1000000 if start or not wide else 0)
+        if start:
+            read |= 0x202000
+        stage(n, 1, k, lanes*8, 0x4000000 | ((lanes.bit_length()-1) << 19),
+              (read, src, 2*n, 2*n),
               (modes[0], 256, 256*k, modes[1], 256*k, 0, 0),
               (0x400f001 if copy_out else 0x4003001, ybase+2*n*start,
                2*n if copy_out else result, 2*n, 0x1302031), mask, xbase+2*k*start)

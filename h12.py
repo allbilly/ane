@@ -31,9 +31,17 @@ def projection_info(tasks):
                     width=width, inputs=common[2], outputs=common[3],
                     kernel_ranges=ranges)
         if not fixed and len(task["header"]) == 8:
+            header = task["header"]
+            read = regs[0xc800]
+            write = regs[0x10800]
+            local = regs[0x4800]
             tile.update(activation_task=task["header"][7],
-                        rhs_offset=regs[0xc800][1], output_offset=regs[0x10800][1],
-                        active_lanes=len(ranges))
+                        rhs_offset=read[1], output_offset=write[1],
+                        active_lanes=len(ranges), lane_mask=(header[6] >> 16) & 255,
+                        has_successor=bool(header[6] & 0x8000),
+                        read_chain_start=bool(read[0] & 0x1000000),
+                        read_chain_continues=bool(read[0] & 0x200000),
+                        local_row_bytes=local[3], local_tile_bytes=local[4])
         tiles.append(tile)
     if not tiles:
         raise ValueError("no projection")
