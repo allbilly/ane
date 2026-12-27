@@ -2,20 +2,57 @@
 import struct
 
 
+class Regions(dict):
+    def __init__(self):
+        super().__init__()
+        self.bases = {}
+        self.ranges = []
+
+    def resolve(self, selector, offset):
+        if selector not in self.bases:
+            return self.get(selector, f"region{selector}")
+        address = self.bases[selector] + offset
+        for start, end, name in self.ranges:
+            if start <= address < end:
+                return name
+        return f"region{selector}"
+
+
 def mappings(blob):
-    """External region IDs in H12 LC_ANE_MAPPED_REGION order."""
+    """Resolve selector bases and mapped-region ranges for a single procedure."""
     pos = 32
-    names = {}
+    names = Regions()
+    sizes = {}
     for _ in range(struct.unpack_from("<I", blob, 16)[0]):
         cmd, size = struct.unpack_from("<II", blob, pos)
         if size < 8 or pos+size > len(blob):
             raise ValueError("invalid load command")
+        if cmd == 25 and size >= 72 and blob[pos+8:pos+24].rstrip(b"\0") == b"__FVMLIB":
+            start, length = struct.unpack_from("<QQ", blob, pos+24)
+            sizes[start] = length
+        if cmd == 4 and size >= 80 and struct.unpack_from("<I", blob, pos+8)[0] == 1:
+            for index, addr in enumerate(struct.unpack_from("<4Q", blob, pos+48), 4):
+                if addr:
+                    names.bases[index] = addr
         if cmd == 0x40:
             offset, = struct.unpack_from("<I", blob, pos+8)
             if not 24 <= offset < size:
                 raise ValueError("invalid mapping name")
-            names[4+len(names)] = blob[pos+offset:pos+size].split(b"\0")[0].decode()
+            addr, = struct.unpack_from("<Q", blob, pos+16)
+            label = blob[pos+offset:pos+size].split(b"\0")[0].decode()
+            names.ranges.append((addr, addr+sizes.get(addr, 0), label))
         pos += size
+    # A single FVMLIB segment can contain several adjacent named ports.
+    starts = sorted((start, name) for start, _, name in names.ranges)
+    names.ranges.clear()
+    for i, (start, name) in enumerate(starts):
+        end = next((base+size for base, size in sizes.items()
+                    if base <= start < base+size), start)
+        if i+1 < len(starts):
+            end = min(end, starts[i+1][0])
+        names.ranges.append((start, end, name))
+    for index in names.bases:
+        names[index] = names.resolve(index, 0)
     return names
 
 
@@ -23,16 +60,28 @@ def memory_info(task, names=None):
     """Observed H12 graph dataflow. Retain selectors even for local accesses."""
     h = task["header"]
     local = dict(task["writes"])[0x4800]
-    result = {"next": h[5], "lane_mask": h[6] >> 16 & 255}
+    # Direction inferred from adjacent local producers/consumers. These
+    # fields do not describe every edge, nor prove barrier timing.
+    result = {"next": h[5], "lane_mask": h[6] >> 16 & 255,
+              "phase_bits": h[4] & 0x9800,
+              "pair_producer": bool(h[4] & 0x4000),
+              "pair_consumer": bool(h[4] & 0x2000)}
     for index, role in enumerate(("read", "write")):
         control, base, stride, span = local[1+index*4:5+index*4]
         external = bool(h[4] & (1 << (28+index)))
         field = (h[6] >> (4+4*index)) & 15
         selector = field & 7
         region = "local"
+        offset = dict(task["writes"])[0x10800 if index else 0xc800][1]
         if external:
-            region = "scratch" if selector == 3 else (names or {}).get(selector, f"region{selector}")
+            if selector == 3:
+                region = "scratch"
+            elif isinstance(names, Regions):
+                region = names.resolve(selector, offset)
+            else:
+                region = (names or {}).get(selector, f"region{selector}")
         result[role] = dict(region=region, external=external, selector=selector,
+                            dma_offset=offset,
                             selector_flag=field >> 3, local_base=base,
                             local_stride=stride, local_span=span, control=control)
     return result

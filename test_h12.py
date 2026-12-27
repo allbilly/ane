@@ -7,6 +7,22 @@ from h12_dynamic import dynamic
 
 
 class H12(unittest.TestCase):
+    def test_grouped_mappings(self):
+        from h12_image import command, segment, state
+        base = 0x30000000
+        commands = [segment(b"__FVMLIB", base, 0x24000, 1)]
+        for j in range(3):
+            commands.append(command(64, struct.pack("<QQ", 24, base+j*0xc000)
+                                    + f"x{j}".encode()+b"\0"))
+        commands.append(state({2: 1, 3: 20, 12: base}, b""))
+        header = struct.pack("<8I", 0xbeefface, 128, 3, 2, len(commands),
+                             sum(map(len, commands)), 0, 0)
+        names = h12.mappings(header+b"".join(commands))
+        self.assertEqual(names.resolve(4, 0xbfff), "x0")
+        self.assertEqual(names.resolve(4, 0xc000), "x1")
+        self.assertEqual(names.resolve(4, 0x18000), "x2")
+        self.assertEqual(names.resolve(4, 0x24000), "region4")
+
     def test_dynamic(self):
         # SHA-256 of compiler __text only, independent of container metadata.
         expected = {
