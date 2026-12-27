@@ -17,6 +17,13 @@ class Image(unittest.TestCase):
                     blob = image(m, n, k)
                     self.assertEqual(len(blob), 65536)
                     self.assertEqual(h12.text(blob), dynamic(m, n, k))
+                    names = h12.mappings(blob)
+                    self.assertEqual(names, {4: "lhs", 5: "product", 6: "rhs"})
+                    flow = [h12.memory_info(task, names) for task in h12.decode(h12.text(blob))]
+                    self.assertEqual(flow[0]["read"]["region"], "rhs")
+                    self.assertEqual(flow[-1]["write"]["region"], "product")
+                    self.assertEqual({item["read"]["region"] for item in flow},
+                                     {"rhs", "lhs", "scratch"})
                     self.assertTrue(ident(blob).startswith(b"FreeANE"))
                     count, length = unpack_from("<II", blob, 16)
                     pos, regions, ports = 32, [], {}

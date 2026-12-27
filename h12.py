@@ -2,6 +2,42 @@
 import struct
 
 
+def mappings(blob):
+    """External region IDs in H12 LC_ANE_MAPPED_REGION order."""
+    pos = 32
+    names = {}
+    for _ in range(struct.unpack_from("<I", blob, 16)[0]):
+        cmd, size = struct.unpack_from("<II", blob, pos)
+        if size < 8 or pos+size > len(blob):
+            raise ValueError("invalid load command")
+        if cmd == 0x40:
+            offset, = struct.unpack_from("<I", blob, pos+8)
+            if not 24 <= offset < size:
+                raise ValueError("invalid mapping name")
+            names[4+len(names)] = blob[pos+offset:pos+size].split(b"\0")[0].decode()
+        pos += size
+    return names
+
+
+def memory_info(task, names=None):
+    """Observed H12 graph dataflow. Retain selectors even for local accesses."""
+    h = task["header"]
+    local = dict(task["writes"])[0x4800]
+    result = {"next": h[5], "lane_mask": h[6] >> 16 & 255}
+    for index, role in enumerate(("read", "write")):
+        control, base, stride, span = local[1+index*4:5+index*4]
+        external = bool(h[4] & (1 << (28+index)))
+        field = (h[6] >> (4+4*index)) & 15
+        selector = field & 7
+        region = "local"
+        if external:
+            region = "scratch" if selector == 3 else (names or {}).get(selector, f"region{selector}")
+        result[role] = dict(region=region, external=external, selector=selector,
+                            selector_flag=field >> 3, local_base=base,
+                            local_stride=stride, local_span=span, control=control)
+    return result
+
+
 def projection_info(tasks):
     """Interpret only empirically identified FP16 projection fields."""
     tiles = []
@@ -45,6 +81,9 @@ def projection_info(tasks):
         tiles.append(tile)
     if not tiles:
         raise ValueError("no projection")
+    if len([t for t in tiles if t["kind"] == "fixed" and
+            dict(tasks[t["task"]]["writes"])[0x18800][1] == 0]) > 1:
+        raise ValueError("multiple fixed projections")
     fixed = tiles[0]["kind"] == "fixed"
     width = tiles[0]["width"]
     k = tiles[0]["inputs"]

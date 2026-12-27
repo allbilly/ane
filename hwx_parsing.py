@@ -745,13 +745,17 @@ def report_hwx_state_json(reg_values, reg_valid, subtype):
     
     return {"arch": arch, "subtype": subtype, "registers": regs}
 
-def parse_hwx(data, subtype=7, dump_json=False):
+def parse_hwx(data, subtype=7, dump_json=False, region_names=None):
     if subtype == 3:
         import h12
         tasks = h12.decode(data)
         if h12.encode(tasks) != data:
             raise ValueError("H12 reassembly mismatch")
         report = {"tasks": tasks}
+        try:
+            report["dataflow"] = [h12.memory_info(t, region_names) for t in tasks]
+        except (KeyError, ValueError):
+            pass
         try:
             report["projection"] = h12.projection_info(tasks)
         except (KeyError, ValueError):
@@ -1011,7 +1015,14 @@ def main():
     ane_data, subtype = load_hwx_data(path, subtype)
     
     if ane_data:
-        parse_hwx(ane_data, subtype, args.json)
+        names = None
+        if subtype == 3 and os.path.isfile(path):
+            import h12
+            with open(path, "rb") as f:
+                if f.read(12) == struct.pack("<3I", HWX_MAGIC, 128, 3):
+                    f.seek(0)
+                    names = h12.mappings(f.read())
+        parse_hwx(ane_data, subtype, args.json, names)
     else:
         print("Error: Could not identify HWX format.")
 
