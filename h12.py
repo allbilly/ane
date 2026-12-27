@@ -2,6 +2,49 @@
 import struct
 
 
+def projection576(rows):
+    """Offline FP16 576x576 fixed projection, task section only.
+
+    Control words are empirical for this schedule. No HWX or weights read.
+    """
+    if rows not in (64, 96, 128, 160, 256):
+        raise ValueError("unsupported row count")
+    stride = rows*2
+    plane = 576*stride
+    tile = min(stride, 256)
+    shape = 0x10000 | rows
+    tasks = []
+    for i, channels in enumerate((576, 192, 384)):
+        header = [
+            (0, 0x1000001, 0x3000002)[i], 0x520000 if i < 2 else 0,
+            (0x2008, 0x2000, 0x2022)[i], (0x68, 0x1c00, 0x1c6a)[i],
+            (0x1000d800, 0x20002800, 0x20009000)[i], (512, 1024, 0)[i],
+            (0xff8bc0, 0xff8db9, 0xff0d09)[i],
+        ]
+        # Eight independent weight ranges per output tile.
+        length = channels*576*2//8
+        base = 192*576*2 if i == 2 else 0
+        writes = [(0x18800+128*j, (0x2001, base+j*length, length) if i else
+                   (0x2000, 0, 64)) for j in range(8)]
+        writes.append((0, (shape, 0x22, 576, channels, shape,
+                           0x50054041 if i else 0x50050041,
+                           0x10001 if i else 0x14001, 1,
+                           0x180000 if i else 0x4180000, 0x100000, 0)))
+        read = stride if i < 2 else 0
+        writes.append((0xc800, ((0xce2001, 0x1222000, 0x222000)[i], 0,
+                                read, read, 0x1002031 if read else 0x1000000, 0, 0, 0, 0)))
+        if i:
+            local = (0, 0x144 if i == 1 else 0x150, 0, stride, plane,
+                     0x15a if i == 1 else 0x16a, plane, 0, 0)
+        else:
+            local = (0, 0x172, plane, tile, tile*576, 0x170, 0, stride, plane)
+        writes.extend([(0x4800, local), (0x8800, (0x82, 0x1c00 if i else 0x1c0c, 0, 0, 0x3c00)),
+                       (0x10800, (0x4003001 if i else 0x3000, 384*stride if i == 1 else 0,
+                                  stride, stride, 0x1302031))])
+        tasks.append(dict(header=header, writes=writes, padding=180 if i < 2 else 0))
+    return encode(tasks)
+
+
 def text(blob):
     magic, cpu, subtype, _, commands, size = struct.unpack_from("<6I", blob)
     if (magic, cpu, subtype) != (0xbeefface, 128, 3) or size > len(blob)-32:
