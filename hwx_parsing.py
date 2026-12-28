@@ -66,6 +66,8 @@ def f19(v):
     return struct.unpack('f', struct.pack('I', bits))[0]
 
 def get_m1_reg_name(addr):
+    if addr % 4:
+        return None
     # Common (0x0000)
     if H13_COMMON_START <= addr < H13_COMMON_START + 16 * 4:
         names = ["InDim", "pad0", "ChCfg", "Cin", "Cout", "OutDim",
@@ -74,11 +76,12 @@ def get_m1_reg_name(addr):
         return names[(addr - H13_COMMON_START) // 4]
 
     # L2 (0x4800)
-    if H13_L2_START <= addr < H13_L2_START + 16 * 4:
+    if H13_L2_START <= addr < H13_L2_START + 18 * 4:
         names = ["L2Cfg", "SourceCfg", "SourceBase", "SourceChannelStride",
-                 "SourceRowStride", "pad0", "pad1", "pad2", "pad3", "pad4",
-                 "pad5", "pad6", "ResultCfg", "ResultBase", "ConvResultChannelStride",
-                 "ConvResultRowStride"]
+                 "SourceRowStride", "SourceSpanA", "SourceSpanB", "SecondBase",
+                 "SecondChannelStride", "SecondRowStride", "SecondSpanA", "SecondSpanB",
+                 "ResultCfg", "ResultBase", "ConvResultChannelStride",
+                 "ConvResultRowStride", "ResultSpanA", "ResultSpanB"]
         return names[(addr - H13_L2_START) // 4]
 
     # PE (0x8800)
@@ -92,12 +95,13 @@ def get_m1_reg_name(addr):
         return names[(addr - H13_NE_START) // 4]
 
     # TileDMA Src (0x13800)
-    if H13_TILEDMA_SRC_START <= addr < H13_TILEDMA_SRC_START + 24 * 4:
-        names = ["DMAConfig", "pad0", "BaseAddr", "RowStride", "PlaneStride",
-                 "DepthStride", "GroupStride", "pad1", "pad2", "pad3", "pad4",
-                 "pad5", "pad6", "pad7", "Fmt", "pad8", "pad9", "pad10",
+    if H13_TILEDMA_SRC_START <= addr < H13_TILEDMA_SRC_START + 28 * 4:
+        names = ["DMAConfig", "SecondDMAConfig", "BaseAddr", "RowStride", "PlaneStride",
+                 "DepthStride", "GroupStride", "SecondBaseAddr", "SecondRowStride",
+                 "SecondPlaneStride", "SecondDepthStride", "SecondGroupStride",
+                 "pad6", "pad7", "Fmt", "SecondFmt", "SrcPadStream", "pad10",
                  "pad11", "pad12", "PixelOffset0", "PixelOffset1", "PixelOffset2",
-                 "PixelOffset3"]
+                 "PixelOffset3", "Unknown24", "Unknown25", "Unknown26", "Unknown27"]
         return names[(addr - H13_TILEDMA_SRC_START) // 4]
 
     # TileDMA Dst (0x17800)
@@ -107,9 +111,12 @@ def get_m1_reg_name(addr):
         return names[(addr - H13_TILEDMA_DST_START) // 4]
 
     # KernelDMA (0x1F800)
-    if H13_KERNELDMA_START <= addr < H13_KERNELDMA_START + 5 * 4:
-        names = ["Unknown", "Unknown", "CoeffDMAConfig", "CoeffBaseAddr", "CoeffBfrSize"]
-        return names[(addr - H13_KERNELDMA_START) // 4]
+    if H13_KERNELDMA_START <= addr < H13_KERNELDMA_START + 62 * 4:
+        i = (addr - H13_KERNELDMA_START) // 4
+        if 2 <= i < 50:
+            group, lane = divmod(i - 2, 16)
+            return ("CoeffDMAConfig", "CoeffBaseAddr", "CoeffBfrSize")[group] + f"[{lane}]"
+        return f"UnknownKDMA[{i}]"
 
     return None
 
@@ -327,7 +334,7 @@ def decode_common_h13(values, valid):
 
 def decode_l2_h13(values, valid):
     base = H13_L2_START // 4
-    if any(valid[base + i] for i in range(16)):
+    if any(valid[base + i] for i in range(18)):
         print("        --- L2 (0x4800) ---")
         if valid[base]:
             c = values.get(base, 0)
@@ -335,8 +342,9 @@ def decode_l2_h13(values, valid):
         if valid[base + 1]:
             s = values.get(base + 1, 0)
             print(f"        L2 SourceCfg: Type={s&3} Dep={(s>>2)&3} Fmt={(s>>6)&3} Intrlv={(s>>8)&0xf} CmpV={(s>>12)&0xf} OffCh={(s>>16)&7}")
-        if valid[base + 2]:
-            print(f"        L2 Src1: Base=0x{values.get(base+2,0)&0x1ffff:05x} ChanStride=0x{values.get(base+3,0)&0x1ffff:05x} RowStride=0x{values.get(base+4,0)&0x1ffff:05x}")
+        for start, label in ((2, "Src1"), (7, "Src2 (inferred)"), (13, "Result")):
+            print_h13_layout(values, valid, base + start, "L2 " + label,
+                             ("Base", "Channel", "Row", "SpanA?", "SpanB?"))
         if valid[base + 12]:
             r = values.get(base + 12, 0)
             print(f"        L2 ResultCfg: Type={r&3} Bfr={(r>>2)&3} Fmt={(r>>6)&3} Intrlv={(r>>8)&0xf} CmpV={(r>>12)&0xf} OffCh={(r>>16)&7}")
@@ -366,15 +374,23 @@ def decode_pe_h13(values, valid):
             print(f"        PEBiasScale: Bias=0x{bs&0xffff:04x} Scale=0x{(bs>>16)&0xffff:04x}")
         if valid[base + 2]: print(f"        PEPreScale: 0x{values.get(base+2, 0)&0xffff:04x} PEFinalScale: 0x{values.get(base+3, 0):08x}")
 
+def print_h13_layout(values, valid, start, label, names):
+    # Raw byte offsets retain the high address bits and alignment bits.
+    parts = [f"{name}=0x{values[start+i]:x}" for i, name in enumerate(names) if valid[start+i]]
+    if parts:
+        print(f"        {label}: {' '.join(parts)}")
+
+
 def decode_tiledma_h13(values, valid):
     base = H13_TILEDMA_SRC_START // 4
-    if any(valid[base + i] for i in range(24)):
+    if any(valid[base + i] for i in range(28)):
         print("        --- TileDMASrc (0x13800) ---")
         if valid[base]:
             c = values.get(base, 0)
             print(f"        Src1DMAConfig: En={c&1} CacheHint={(c>>4)&0xf} DepMode={(c>>16)&0xf}")
-        if valid[base + 2]:
-            print(f"        Src1Strides: Base=0x{values.get(base+2, 0)&0x3ffffff:05x} Row=0x{values.get(base+3, 0)&0x3ffffff:05x} Plane=0x{values.get(base+4, 0)&0x3ffffff:05x} Depth=0x{values.get(base+5, 0)&0x3ffffff:05x} Group=0x{values.get(base+6, 0)&0x3ffffff:05x}")
+        for start, label in ((2, "Src1"), (7, "Src2 (inferred)")):
+            print_h13_layout(values, valid, base + start, label,
+                             ("Base", "Row", "Plane", "Depth", "Group"))
         if valid[base + 14]:
             f = values.get(base + 14, 0)
             print(f"        Src1Fmt: FmtMode={f&3} Trunc={(f>>4)&3} Shift={(f>>8)&1} MemFmt={(f>>12)&3} OffCh={(f>>16)&7} Intrlv={(f>>24)&0xf} CmpV={(f>>28)&0xf}")
@@ -385,19 +401,19 @@ def decode_tiledma_h13(values, valid):
         if valid[dst_base]:
             c = values.get(dst_base, 0)
             print(f"        DstDMAConfig: En={c&1} CacheHint={(c>>4)&0xf} L2BfrMode={(c>>24)&1} BypassEOW={(c>>25)&1}")
-        if valid[dst_base + 1]:
-            print(f"        DstStrides: Base=0x{values.get(dst_base+1, 0)&0x3ffffff:05x} Row=0x{values.get(dst_base+2, 0)&0x3ffffff:05x} Plane=0x{values.get(dst_base+3, 0)&0x3ffffff:05x} Depth=0x{values.get(dst_base+4, 0)&0x3ffffff:05x} Group=0x{values.get(dst_base+5, 0)&0x3ffffff:05x}")
+        print_h13_layout(values, valid, dst_base + 1, "DstStrides",
+                         ("Base", "Row", "Plane", "Depth", "Group"))
 
 def decode_kerneldma_h13(values, valid):
     base = H13_KERNELDMA_START // 4
-    if any(valid[base + i] for i in range(5)):
+    if any(valid[base + i] for i in range(62)):
         print("        --- KernelDMASrc (0x1F800) ---")
-        # In H13, it's just a few registers or arrays
-        # hwx_parsing.m shows it iterates 16 channels but looking at get_m1_reg_name, it only covers 5 regs.
-        # Let's mirror what's in high-level print:
         for i in range(16):
-            cfg_off = base + 2 + i # This logic might be complex depending on actual HW traits.
-            # Simplified based on the available information.
+            cfg = values.get(base + 2 + i, 0)
+            if cfg & 1:
+                addr = values.get(base + 18 + i)
+                size = values.get(base + 34 + i)
+                print(f"        Lane {i}: CacheHint={(cfg>>6)&15} BaseBytes={addr} SizeBytes={size}")
 
 def decode_common_h16(values, valid):
     base = H16_COMMON_START // 4
@@ -730,20 +746,76 @@ def decode_regs(reg_values, reg_valid, subtype):
 
 import json
 
-def report_hwx_state_json(reg_values, reg_valid, subtype):
+H13_INFERRED = {0x13804, 0x1383c, *range(0x1381c, 0x13830, 4),
+                *range(0x4814, 0x4830, 4), 0x4840, 0x4844}
+
+# Partial audit: only the 21 addresses with unexplained set bits in the
+# reference linear fixtures. A missing entry makes no claim about a word.
+H13_AUDITED_MASKS = {
+    **dict.fromkeys((4, 0x18, 0x20, 0x2c, 0x30, 0x13840, 0x1f800,
+                     *range(0x1f8c8, 0x1f8d8, 4), *range(0x1f8e8, 0x1f8f8, 4)), 0),
+    8: 3 | (3 << 4),
+    0x34: (1 << 2) | (7 << 8) | (7 << 12) | (127 << 16) | (1 << 24) | (1 << 26),
+    0x8808: 0xffff,
+    0xc800: 7 | (15 << 4) | (1 << 8) | (1 << 10),
+    0xc804: 63 | (1 << 7) | (15 << 9) | (1 << 14) | (3 << 16),
+    0x17800: 1 | (15 << 4) | (3 << 24),
+}
+
+
+def report_hwx_state_json(reg_values, reg_valid, subtype, written=None):
     arch = "M4" if get_instruction_set_version(subtype) >= 11 else "M1"
     regs = []
     name_lookup = get_m4_reg_name if arch == "M4" else get_m1_reg_name
     
-    for r in range(0x8000):
+    for r in sorted(reg_values):
         if reg_valid[r]:
             addr = r * 4
             name = name_lookup(addr)
             reg = {"addr": f"0x{addr:05x}", "val": f"0x{reg_values[r]:08x}"}
             if name: reg["name"] = name
+            if written is not None:
+                reg["inherited"] = r not in written
+                if addr in H13_INFERRED:
+                    reg["confidence"] = "inferred"
+                if addr in H13_AUDITED_MASKS:
+                    reg["unknown_bits"] = f"0x{reg_values[r] & ~H13_AUDITED_MASKS[addr]:08x}"
             regs.append(reg)
     
     return {"arch": arch, "subtype": subtype, "registers": regs}
+
+
+def h13_tasks(data):
+    """Yield offset, header and explicit writes (word indices) for an H13 stream."""
+    offset, size = 0, None
+    while offset < len(data):
+        if offset + 40 > len(data):
+            raise ValueError("truncated H13 header")
+        h = struct.unpack_from("<10I", data, offset)
+        if not any(h) and not any(data[offset:]):
+            return
+        start = offset + (44 if h[6] & (1 << 24) else 40)
+        limit = h[7] or len(data)
+        end = offset + size if size else limit
+        if limit % 4 or not start <= end <= limit <= len(data) or (h[7] and limit == len(data)):
+            raise ValueError("invalid H13 link or task size")
+        writes = {}
+        while start < end:
+            packet, = struct.unpack_from("<I", data, start)
+            start += 4
+            if not packet:
+                continue
+            addr, count = packet & 0x3ffffff, (packet >> 26) + 1
+            if addr % 4 or addr + 4*count > 0x20000 or start + 4*count > end:
+                raise ValueError("invalid H13 register packet")
+            for i, value in enumerate(struct.unpack_from(f"<{count}I", data, start)):
+                writes[addr//4+i] = value
+            start += 4*count
+        yield offset, h, writes
+        if not h[7]:
+            break
+        offset, size = h[7], (((h[1] >> 16) & 0x1ff) + 1)*4
+
 
 def parse_hwx(data, subtype=7, dump_json=False):
     arch_name = get_arch_name(subtype)
@@ -808,51 +880,20 @@ def parse_hwx(data, subtype=7, dump_json=False):
             task_idx += 1
             offset += (size_bytes + 15) & ~15
     else: # M1 / H13
-        offset, task_idx, total_len = 0, 0, len(data)
-        while offset + 32 <= total_len:
-            # H13 Header (approx 32 bytes used in .m)
-            h = struct.unpack_from("<8I", data, offset)
+        reg_values, reg_valid = {}, [False] * 0x8000
+        for task_idx, (offset, h, writes) in enumerate(h13_tasks(data)):
             tid = h[0] & 0xffff
-            if tid == 0 and h[1] == 0 and h[2] == 0: break # Padding
-            
-            next_ptr = h[7] # 0x1c offset
-            next_size = (h[1] >> 16) & 0xffff # Ref README.md next_size_pad
-            
+            reg_values.update(writes)
+            for r in writes:
+                reg_valid[r] = True
             if not dump_json:
                 print(f"      [ANE Task {task_idx} @ 0x{offset:x}]")
-                print(f"        TID: 0x{tid:04x} NID: 0x{(h[0]>>16)&0xff:02x} ExeCycles: {h[2]}")
-                print(f"        NextPtr: 0x{next_ptr:08x} NextSize: {next_size}")
-            
-            # Stream parse for H13
-            reg_values, reg_valid = {}, [False] * 0x8000
-            # Header is 32 bytes (8 words)
-            start_off = offset + 40 # Stream starts after 0x28 byte header
-            end_off = next_ptr if next_ptr > start_off and next_ptr < total_len else total_len
-            
-            num_words = (end_off - start_off) // 4
-            if num_words > 0:
-                words = struct.unpack_from(f"<{num_words}I", data, start_off)
-                w_idx = 0
-                while w_idx < num_words:
-                    hdr = words[w_idx]; w_idx += 1
-                    if hdr == 0: continue
-                    count = (hdr >> 26) & 0x3f
-                    addr = (hdr & 0x3ffffff) >> 2
-                    for i in range(count + 1):
-                        if w_idx >= num_words: break
-                        if addr + i < 0x8000:
-                            reg_values[addr + i] = words[w_idx]
-                            reg_valid[addr + i] = True
-                        w_idx += 1
-            
-            if dump_json:
-                json_output["tasks"].append(report_hwx_state_json(reg_values, reg_valid, subtype))
-            else:
+                print(f"        TID: 0x{tid:04x} NID: 0x{(h[0]>>16)&0xff:02x} ExeCycles: {h[1]&0xffff}")
+                print(f"        NextPtr: 0x{h[7]:08x} NextSizeMinusOne: {(h[1]>>16)&511}")
+                print(f"        Writes: {len(writes)} Inherited: {len(reg_values)-len(writes)}")
                 decode_regs(reg_values, reg_valid, subtype)
-                
-            task_idx += 1
-            if next_ptr == 0 or next_ptr <= offset: break
-            offset = next_ptr
+            else:
+                json_output["tasks"].append(report_hwx_state_json(reg_values, reg_valid, subtype, writes))
 
     if dump_json:
         print(json.dumps(json_output, indent=2))
@@ -986,7 +1027,7 @@ def main():
     parser = argparse.ArgumentParser(description="ANE HWX Parser (M1/M4)")
     parser.add_argument("path", help="Path to .hwx or directory")
     parser.add_argument("-j", "--json", action="store_true", help="Output in JSON format")
-    parser.add_argument("-s", "--subtype", type=int, default=4, help="ANE subtype (4=M4, 7=M2)")
+    parser.add_argument("-s", "--subtype", type=int, default=4, help="ANE subtype (4=H13/M1, 7=H16/M4)")
     args = parser.parse_args()
     
     path = args.path

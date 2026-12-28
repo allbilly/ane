@@ -271,7 +271,40 @@ Same KDMA-loaded firmware (`25 40 02 01`). Conv pipeline, NE enabled. Single-sou
 | relu | `0x0011000c` | 1 | `0x80` | TileDMA→Conv+NE→TileDMA | `python relu.py` |
 | sigmoid | `0x0012000c` | 2 | `0x80` | TileDMA→Conv+NE→TileDMA | `python sigmoid.py` |
 
-Switch: `MACCfg[17:16]` (0=identity, 1=relu, 2=sigmoid). Sigmoid needs KDMA LUT data embedded. PE bypassed (all zeros).
+Switch: `MACCfg[17:16]` (0=identity, 1=relu, 2=table-backed in these examples).
+The sigmoid example embeds a KDMA lookup table and bypasses PE. Mode 2
+alone cannot identify the activation.
+
+##### M1 nonlinear table probes
+
+For the H13G Whisper exports, check MACCfg mode 2, KBE0 and KBase0,
+resolve the selected BAR to the start of a static `__KERN_*` segment,
+then read each enabled lane's coefficient base and buffer size. Skip
+dynamic BARs. At byte offset 8 in the 128-byte prefix, the following
+33 little-endian FP16 knots match exactly for `i=0..32`:
+
+```python
+import struct
+exp2 = struct.pack("<33e", *(2**(i/32) for i in range(33)))
+reciprocal = struct.pack("<33e", *(2/(1+i/32) for i in range(33)))
+```
+
+These are **derived** knot payloads. They omit the control words and
+tail. `python3 -m experimental.h13_probes --inspect /path/to/model.hwx`
+counts exact matches per enabled lane. Fresh tiny.en/base.en exports
+gave 1,152/2,304 exp2 matches and 72/144 reciprocal matches. The
+remaining 192/400 prefixes were unclassified by these two formulas.
+
+**Verified on M1:** for the first tiny.en convolution, removing the
+128-byte prefix from each of 16 lanes restored the bias-only coefficient
+bytes. All 33 samples of a separate ANE `gelu(EXACT)` sweep at
+`x=(i-16)/4` equaled the prefix knots, including `-0.0007538795471191406`
+at zero. Exact mathematical GELU therefore cannot regenerate these knots.
+For reproduction, evaluate the same MIL activation at those inputs and
+encode the resulting samples with `struct.pack("<33e", *samples)`.
+The other prefix bytes, interpolation rounding and tails remain unknown.
+An offline HWX export does not establish the exact live command stream.
+See the [H13 map](experimental/m1_register_map.md) for packet addressing.
 
 #### Family 2b — Conv NE Compute (`conv`, `gemm`)
 

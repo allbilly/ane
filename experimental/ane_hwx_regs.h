@@ -1526,7 +1526,12 @@ typedef struct {
     uint32_t pad1 : 11;
   } src_row_stride;  // 0x1F0
 
-  uint32_t pad3[(0x210 - 0x1F4) / 4];
+  // Inferred byte quantities. The two outer spans are not distinguished.
+  uint32_t src_span[2];
+  uint32_t second_base;
+  uint32_t second_channel_stride;
+  uint32_t second_row_stride;
+  uint32_t second_span[2];
 
   struct {
     uint32_t type : 2;
@@ -1543,6 +1548,10 @@ typedef struct {
     uint32_t alias_planar_rslt : 1;
     uint32_t pad2 : 9;
   } rcfg;  // 0x210
+  uint32_t result_base;
+  uint32_t result_channel_stride;
+  uint32_t result_row_stride;
+  uint32_t result_span[2];  // inferred
 } __attribute__((packed)) ane_l2_h13_t;
 
 // [0xC800] Neural Engine (NE) Block
@@ -1609,7 +1618,7 @@ typedef struct {
     uint32_t pad1 : 12;
   } src_dma_config;  // 0x16c
 
-  uint32_t pad2;  // 0x170
+  uint32_t second_dma_config;  // 0x13804, inferred
 
   struct {
     uint32_t pad0 : 6;
@@ -1636,7 +1645,13 @@ typedef struct {
     uint32_t stride : 26;
   } group_stride;  // 0x184
 
-  uint32_t pad3[(0x1a4 - 0x188) / 4];
+  // Second source, inferred from add and broadcast probes.
+  uint32_t second_base;
+  uint32_t second_row_stride;
+  uint32_t second_plane_stride;
+  uint32_t second_depth_stride;
+  uint32_t second_group_stride;
+  uint32_t unknown12_13[2];
 
   struct {
     uint32_t fmt_mode : 2;
@@ -1653,11 +1668,13 @@ typedef struct {
     uint32_t cmp_vec : 4;
   } fmt;  // 0x1a4
 
-  uint32_t pad4[(0x1bc - 0x1a8) / 4];
+  uint32_t second_fmt;  // 0x1383c, inferred
+  uint32_t src_pad_stream;  // 0x13840, meaning unknown
+  uint32_t unknown17_19[3];
 
   uint32_t pixel_offset[4];  // 0x1bc - 0x1c8
 
-  uint32_t pad5[(0x1f8 - 0x1cc) / 4];
+  uint32_t unknown24_27[4];  // end of 28-word source packet
 
 } __attribute__((packed)) ane_tiledmasrc_h13_t;
 
@@ -1692,7 +1709,7 @@ typedef struct {
   } final_scale;  // 0x880c (offset 0x238 in tex)
 } __attribute__((packed)) ane_pe_h13_t;
 
-// [0xc0] KernelDMA Config block
+// [0x1f800] KernelDMA register image; writes may be split or omitted.
 typedef struct {
   // to be added
   uint32_t pad0;
@@ -1701,16 +1718,20 @@ typedef struct {
   struct {
     uint32_t en : 1;
     uint32_t pad0 : 3;
+    uint32_t crh : 2;
     uint32_t cache_hint : 4;
-    uint32_t pad1 : 24;
-  } coeff_dma_config[16];  // 0xc0 - 0xfc
+    uint32_t pad1 : 17;
+    uint32_t prefetch_participate_en : 1;
+    uint32_t pad2 : 4;
+  } coeff_dma_config[16];  // 0x1f808..0x1f844
 
   struct {
     uint32_t pad0 : 6;
     uint32_t addr : 26;
-  } coeff_base_addr[16];  // 0x100 - 0x13c
+  } coeff_base_addr[16];  // 0x1f848..0x1f884
 
-  uint32_t coeff_bfr_size[16];  // 0x140 - 0x17c
+  uint32_t coeff_bfr_size[16];  // 0x1f888..0x1f8c4
+  uint32_t unknown50_61[12];  // 0x1f8c8..0x1f8f4
 } __attribute__((packed)) ane_kerneldmasrc_h13_t;
 
 // [0x258] TileDMA Destination Block
