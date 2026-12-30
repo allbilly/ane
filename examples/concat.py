@@ -27,9 +27,9 @@ class reg:
     NEStream = 0x23C
     DstStream = 0x254
 
-    InDim, pad0, ChCfg, Cin, Cout = 0x128, 0x12c, 0x130, 0x134, 0x138
-    OutDim, pad1, ConvCfg, pad2 = 0x13c, 0x140, 0x144, 0x148
-    GroupConvCfg, TileCfg, pad3, pad4, Cfg = 0x14c, 0x150, 0x154, 0x158, 0x15c
+    InDim, Din, ChCfg, Cin, Cout = 0x128, 0x12c, 0x130, 0x134, 0x138
+    OutDim, Dout, ConvCfg, ConvCfg3d = 0x13c, 0x140, 0x144, 0x148
+    GroupConvCfg, TileCfg, PatchExp, PEFlags, Cfg = 0x14c, 0x150, 0x154, 0x158, 0x15c
     TaskInfo, DPE = 0x160, 0x164
 
     L2Cfg, SourceCfg, SourceBase = 0x1e0, 0x1e4, 0x1e8
@@ -176,7 +176,7 @@ BTSP_BUF = make_from_segments(0x4000, [
         (reg.CommonStream, stream_header(0x00000, 16)),
         (reg.InDim,  # h_in=1, w_in=1
             (1 << 16) | 1),
-        (reg.pad0, 1),
+        (reg.Din, 1),
         (reg.ChCfg,  # infmt=fp16, outfmt=fp16
             (2) |          # infmt=fp16
             (2 << 4)),     # outfmt=fp16
@@ -184,21 +184,23 @@ BTSP_BUF = make_from_segments(0x4000, [
         (reg.Cout, 0x10),  # 16 channels
         (reg.OutDim,  # h_out=1, w_out=1
             (1 << 16) | 1),
-        (reg.pad1, 1),
+        (reg.Dout, 1),
         (reg.ConvCfg,  # kw=1, kh=1, sx=5, ox=1, oy=1
             (1) |          # kw=1
             (1 << 5) |     # kh=1
             (5 << 13) |    # sx=5
             (1 << 28) |    # ox=1
             (1 << 30)),    # oy=1
-        (reg.pad2, 0x2041),  # reserved
+        (reg.ConvCfg3d, 0x2041),  # kd=1, sz=1, oz=1
         (reg.GroupConvCfg,  # num_groups=1, unicast_en=1, unicast_cin=1
             (1) |          # num_groups=1
             (1 << 14) |    # unicast_en=1
             (1 << 16)),    # unicast_cin=1
         (reg.TileCfg, 1),
-        (reg.Cfg,  # conv pipeline: pad0=1, conv_mode=1, dst_mode=1, enable=1
-            (1 << 0) |      # pad0=1
+        (reg.PatchExp, 0),
+        (reg.PEFlags, 0),
+        (reg.Cfg,  # conv pipeline: Din=1, conv_mode=1, dst_mode=1, enable=1
+            (1 << 0) |      # Din=1
             (1 << 8) |      # conv_mode=1
             (1 << 12) |     # reserved
             (1 << 16) |     # dst_mode=1
@@ -281,7 +283,7 @@ BTSP_BUF = make_from_segments(0x4000, [
         (reg.CommonStream, stream_header(0x00000, 16)),
         (reg.InDim,  # h_in=1, w_in=1
             (1 << 16) | 1),
-        (reg.pad0, 1),
+        (reg.Din, 1),
         (reg.ChCfg,  # infmt=fp16, outfmt=fp16
             (2) |          # infmt=fp16
             (2 << 4)),     # outfmt=fp16
@@ -289,21 +291,23 @@ BTSP_BUF = make_from_segments(0x4000, [
         (reg.Cout, CHANNELS),
         (reg.OutDim,  # h_out=1, w_out=1
             (1 << 16) | 1),
-        (reg.pad1, 1),
+        (reg.Dout, 1),
         (reg.ConvCfg,  # kw=1, kh=1, sx=5, ox=1, oy=1
             (1) |          # kw=1
             (1 << 5) |     # kh=1
             (5 << 13) |    # sx=5
             (1 << 28) |    # ox=1
             (1 << 30)),    # oy=1
-        (reg.pad2, 0x2041),  # reserved
+        (reg.ConvCfg3d, 0x2041),  # kd=1, sz=1, oz=1
         (reg.GroupConvCfg,  # num_groups=1, unicast_en=1, unicast_cin=1
             (1) |          # num_groups=1
             (1 << 14) |    # unicast_en=1
             (1 << 16)),    # unicast_cin=1
         (reg.TileCfg, 1),
-        (reg.Cfg,  # conv pipeline: pad0=1, conv_mode=1, dst_mode=1, enable=1
-            (1 << 0) |      # pad0=1
+        (reg.PatchExp, 0),
+        (reg.PEFlags, 0),
+        (reg.Cfg,  # conv pipeline: Din=1, conv_mode=1, dst_mode=1, enable=1
+            (1 << 0) |      # Din=1
             (1 << 8) |      # conv_mode=1
             (1 << 12) |     # reserved
             (1 << 16) |     # dst_mode=1

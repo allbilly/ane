@@ -25,9 +25,9 @@ class reg:  # register offset
     DstStream = 0x254     # stream_header(0x17800, 7)
 
     # --- Common (0x0124) ---
-    InDim, pad0, ChCfg, Cin, Cout = 0x128, 0x12c, 0x130, 0x134, 0x138
-    OutDim, pad1, ConvCfg, pad2 = 0x13c, 0x140, 0x144, 0x148
-    GroupConvCfg, TileCfg, pad3, pad4, Cfg = 0x14c, 0x150, 0x154, 0x158, 0x15c
+    InDim, Din, ChCfg, Cin, Cout = 0x128, 0x12c, 0x130, 0x134, 0x138
+    OutDim, Dout, ConvCfg, ConvCfg3d = 0x13c, 0x140, 0x144, 0x148
+    GroupConvCfg, TileCfg, PatchExp, PEFlags, Cfg = 0x14c, 0x150, 0x154, 0x158, 0x15c
     TaskInfo, DPE = 0x160, 0x164
 
     # --- L2 (0x4800) ---
@@ -146,17 +146,17 @@ BTSP_BUF = make_from_segments(0x4000, [
             (1 << 16) | 1),
         (reg.OutDim,  # h_out=1, w_out=1
             (1 << 16) | 1),
-        (reg.ChCfg,  # infmt=fp16, pad0=2, outfmt=fp16
+        (reg.ChCfg,  # infmt=fp16, Din=2, outfmt=fp16
             (2) |          # infmt=fp16
-            (2 << 2) |     # pad0=2
+            (2 << 2) |     # Din=2
             (2 << 4)),     # outfmt=fp16
         (reg.Cin, CHANNELS),
         (reg.Cout, CHANNELS),
-        (reg.pad0, 1),
-        (reg.pad1, 1),
-        (reg.pad2, 0x2041),  # reserved
-        (reg.pad3, 4),
-        (reg.pad4, 0),
+        (reg.Din, 1),
+        (reg.Dout, 1),
+        (reg.ConvCfg3d, 0x2041),  # kd=1, sz=1, oz=1
+        (reg.PatchExp, 4),
+        (reg.PEFlags, 0),
         (reg.ConvCfg,  # kw=1, kh=1, sx=1, sy=1, ox=1, oy=1
             (1) |          # kw=1
             (1 << 5) |     # kh=1
@@ -169,9 +169,9 @@ BTSP_BUF = make_from_segments(0x4000, [
             (1 << 16)),    # unicast_cin=1
         (reg.TileCfg, 1),
         (reg.Cfg,  # PE elementwise pipeline (add/mul): 0x33
-            (3 << 0) |  # pad0=3
+            (3 << 0) |  # Din=3
             (0 << 2) |  # small_src_mode=0
-            (6 << 3)),  # pad1=6
+            (6 << 3)),  # Dout=6
         (reg.TaskInfo, 0),
         (reg.DPE, 0),
 
@@ -183,7 +183,7 @@ BTSP_BUF = make_from_segments(0x4000, [
             (8 << 8) |     # cache_hint_reuse=8
             (3 << 12) |    # cache_hint_noreuse=3
             (3 << 16)),    # dep_mode=3
-        (reg.Srcpad0, 0x33880),  # TileDMA Src pad2: same value as SrcDMAConfig with en=0
+        (reg.Srcpad0, 0x33880),  # TileDMA Src ConvCfg3d: same value as SrcDMAConfig with en=0
         (reg.SrcBaseAddr, 0),
         (reg.SrcRowStride, STRIDE * 2),                # 64 bytes = 32 float16
         (reg.SrcPlaneStride, STRIDE * 2),              # same
